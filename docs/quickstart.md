@@ -5,7 +5,7 @@ Get up and running with Perplexity Web MCP in under 5 minutes.
 ## Prerequisites
 
 - **Python 3.10–3.13**
-- **Perplexity account** — Free accounts can use supported basic features; Pro or Max is required for premium models such as GPT-6.1 Sol, Claude Sonnet 5.5, Gemini 4 Hydrogen, and Nemotron 3.5 Super VL
+- **Perplexity account** — Free accounts can use supported basic features; Pro or Max is required for premium models such as GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon, and Nemotron 3.5 Super VL
 
 ## 1. Install
 
@@ -65,7 +65,7 @@ pwm ask "What is quantum computing?"
 The CLI auto-selects the best model based on your quota. You can also pick a specific model:
 
 ```bash
-pwm ask "Compare React and Vue" -m gpt61_sol
+pwm ask "Compare React and Vue" -m gpt62_sol
 pwm ask "Explain attention" -m claude_sonnet --thinking
 ```
 
@@ -89,7 +89,7 @@ Get perspectives from multiple models at once:
 pwm council "Compare Rust and Go for backend development"
 ```
 
-Each model costs 1 Pro Search. The default council uses GPT-6.1 Sol, Claude Sonnet 5.5, and Gemini 4 Hydrogen, followed by Sonar 2 synthesis.
+Each model costs 1 Pro Search. The default council uses GPT-6.2 Sol, Claude Sonnet 5.5, and Gemini 4 Neon, followed by Sonar 2 synthesis.
 
 ## 4. Check Your Quotas
 
@@ -167,10 +167,10 @@ pwm --version
 | `auto`             | Perplexity | No        | Account quota |
 | `sonar`            | Perplexity | No        | Account quota |
 | `deep_research`    | Perplexity | No        | Monthly quota |
-| `gpt61_sol`        | OpenAI     | Toggle    | Pro           |
-| `gpt6_astra`       | OpenAI     | Toggle    | Max           |
-| `gemini4_carbon`   | Google     | Toggle    | Max           |
-| `gemini4_hydrogen` | Google     | Toggle    | Pro           |
+| `gpt62_sol`        | OpenAI     | Toggle    | Pro           |
+| `gpt63_astra`      | OpenAI     | Toggle    | Max           |
+| `gemini4_neon`     | Google     | Toggle    | Pro           |
+| `gemini_helium`    | Google     | Toggle    | Pro           |
 | `claude_sonnet`    | Anthropic  | Toggle    | Pro           |
 | `claude_opus`      | Anthropic  | Toggle    | Max           |
 | `claude_fable52`   | Anthropic  | Toggle    | Max           |

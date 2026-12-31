@@ -66,7 +66,7 @@ mcp = FastMCP(
         "4. Reserve pplx_deep_research for user-requested deep dives only — NEVER use it "
         "autonomously without asking the user first. For complex research that might timeout, "
         "use pplx_deep_research_start and poll with pplx_research_status instead.\n"
-        "5. Avoid model-specific tools (pplx_gpt61_sol, pplx_claude_sonnet, etc.) unless the "
+        "5. Avoid model-specific tools (pplx_gpt62_sol, pplx_claude_sonnet, etc.) unless the "
         "user explicitly requests a specific model. Each call costs 1 Pro Search query.\n\n"
         "WHEN TO USE EACH INTENT:\n"
         "- quick: Facts, definitions, 'what is X', current date/weather, simple lookups\n"
@@ -98,7 +98,7 @@ mcp = FastMCP(
 @mcp.tool
 def pplx_query(
     query: str,
-    model: ModelName | None = None,
+    model: ModelName | str | None = None,
     thinking: bool | None = None,
     source_focus: SourceFocusName | None = None,
     conversation_id: str | None = None,
@@ -113,12 +113,12 @@ def pplx_query(
 
     Args:
         query: The question to ask
-        model: Model to use - auto, sonar, deep_research, gpt61_sol, gpt6_astra,
-               gemini4_carbon, gemini4_hydrogen, gemini_pro, claude_sonnet, claude_opus, claude_opus55,
+        model: Model to use - auto, sonar, deep_research, gpt62_sol, gpt63_astra,
+               gemini4_neon, gemini_helium, gemini_pro, claude_sonnet, claude_opus, claude_opus55,
                claude_fable52, grok47, nemotron, glm53, kimi_k3 (any live catalog identifier
                is also accepted). An unknown name returns an error with close-match suggestions.
-        thinking: Enable extended thinking mode (available for gpt61_sol, gpt6_astra,
-                  gemini4_carbon, gemini4_hydrogen, claude_sonnet, claude_opus, claude_opus55,
+        thinking: Enable extended thinking mode (available for gpt62_sol, gpt63_astra,
+                  gemini4_neon, gemini_helium, claude_sonnet, claude_opus, claude_opus55,
                   claude_fable52, grok47; always on for glm53 and kimi_k3)
         source_focus: Source type - none (model only, no search), web, academic,
                       social, finance, all, or connector source ID from pplx_connectors()
@@ -229,59 +229,59 @@ def pplx_sonar(query: str, source_focus: SourceFocusName = "web", conversation_i
 
 
 @mcp.tool
-def pplx_gpt61_sol(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
-    """GPT-6.1 Sol — OpenAI's versatile model. COSTS 1 PRO SEARCH QUERY."""
-    return ask(query, Models.GPT_61_SOL, source_focus, conversation_id)
+def pplx_gpt62_sol(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
+    """GPT-6.2 Sol — OpenAI's versatile model. COSTS 1 PRO SEARCH QUERY."""
+    return ask(query, Models.GPT_62_SOL, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gpt61_sol_thinking(
+def pplx_gpt62_sol_thinking(
     query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None
 ) -> str:
-    """GPT-6.1 Sol Thinking — OpenAI's versatile model with thinking. COSTS 1 PRO SEARCH QUERY."""
-    return ask(query, Models.GPT_61_SOL_THINKING, source_focus, conversation_id)
+    """GPT-6.2 Sol Thinking — OpenAI's versatile model with thinking. COSTS 1 PRO SEARCH QUERY."""
+    return ask(query, Models.GPT_62_SOL_THINKING, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gpt6_astra(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
-    """GPT-6 Astra — OpenAI's most capable model. COSTS 1 PRO SEARCH QUERY. Requires Max subscription."""
-    return ask(query, Models.GPT_6_ASTRA, source_focus, conversation_id)
+def pplx_gpt63_astra(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
+    """GPT-6.3 Astra — OpenAI's most capable model. COSTS 1 PRO SEARCH QUERY. Requires Max subscription."""
+    return ask(query, Models.GPT_63_ASTRA, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gpt6_astra_thinking(
+def pplx_gpt63_astra_thinking(
     query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None
 ) -> str:
-    """GPT-6 Astra Thinking — OpenAI's most capable model with thinking. COSTS 1 PRO SEARCH QUERY. Requires Max subscription."""
-    return ask(query, Models.GPT_6_ASTRA_THINKING, source_focus, conversation_id)
+    """GPT-6.3 Astra Thinking — OpenAI's most capable model with thinking. COSTS 1 PRO SEARCH QUERY. Requires Max subscription."""
+    return ask(query, Models.GPT_63_ASTRA_THINKING, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gemini4_carbon(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
-    """Gemini 4 Carbon — Google's most powerful model. COSTS 1 PRO SEARCH QUERY. Requires Max subscription."""
-    return ask(query, Models.GEMINI_4_CARBON, source_focus, conversation_id)
+def pplx_gemini4_neon(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
+    """Gemini 4 Neon — Google's latest model. COSTS 1 PRO SEARCH QUERY."""
+    return ask(query, Models.GEMINI_4_NEON, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gemini4_carbon_thinking(
+def pplx_gemini4_neon_thinking(
     query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None
 ) -> str:
-    """Gemini 4 Carbon Thinking — Google's most powerful model with thinking. COSTS 1 PRO SEARCH QUERY. Requires Max subscription."""
-    return ask(query, Models.GEMINI_4_CARBON_THINKING, source_focus, conversation_id)
+    """Gemini 4 Neon Thinking — Google's latest model with thinking. COSTS 1 PRO SEARCH QUERY."""
+    return ask(query, Models.GEMINI_4_NEON_THINKING, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gemini4_hydrogen(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
-    """Gemini 4 Hydrogen — Google's latest model. COSTS 1 PRO SEARCH QUERY."""
-    return ask(query, Models.GEMINI_4_HYDROGEN, source_focus, conversation_id)
+def pplx_gemini_helium(query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None) -> str:
+    """Google Gemini Helium. COSTS 1 PRO SEARCH QUERY."""
+    return ask(query, Models.GEMINI_HELIUM, source_focus, conversation_id)
 
 
 @mcp.tool
-def pplx_gemini4_hydrogen_thinking(
+def pplx_gemini_helium_thinking(
     query: str, source_focus: SourceFocusName = "web", conversation_id: str | None = None
 ) -> str:
-    """Gemini 4 Hydrogen Thinking — Google's latest model with thinking. COSTS 1 PRO SEARCH QUERY."""
-    return ask(query, Models.GEMINI_4_HYDROGEN_THINKING, source_focus, conversation_id)
+    """Google Gemini Helium with thinking. COSTS 1 PRO SEARCH QUERY."""
+    return ask(query, Models.GEMINI_HELIUM_THINKING, source_focus, conversation_id)
 
 
 @mcp.tool
@@ -407,31 +407,31 @@ def pplx_council(
     models: str = COUNCIL_DEFAULT_MODELS_STR,
     synthesize: bool = True,
     thinking: bool = False,
-    chairman: ModelName = "sonar",
+    chairman: ModelName | str = "sonar",
 ) -> str:
     """Model Council — query multiple models in parallel, get synthesized consensus.
 
     IMPORTANT — BEFORE calling this tool, you MUST:
-    1. Tell the user the available models: sonar, gpt61_sol, gpt6_astra, gemini4_carbon, gemini4_hydrogen, gemini_pro, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3
-    2. Check pplx_usage() first. If Subscription is Pro, do not include Max-only models: gpt6_astra, gemini4_carbon, claude_opus, claude_opus55, claude_fable52
+    1. Tell the user the available models: sonar, gpt62_sol, gpt63_astra, gemini4_neon, gemini_helium, gemini_pro, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3
+    2. Check pplx_usage() first. If Subscription is Pro, do not include Max-only models: gpt63_astra, claude_opus, claude_opus55, claude_fable52
     3. Ask the user WHICH models they want in their council and HOW MANY
     4. Inform them of the cost: each council model = 1 Pro Search query, plus synthesis
        (default chairman sonar = Sonar 2 pass — still counts as a normal query toward limits)
     5. Get explicit confirmation before executing
 
-    Default council: GPT-6.1 Sol, Claude Sonnet 5.5, Gemini 4 Hydrogen (Pro-compatible, 3 diverse providers).
+    Default council: GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon (Pro-compatible, 3 diverse providers).
 
     Args:
         query: The question to ask all council models
         source_focus: Source type for all models (none/web/academic/social/finance/all or connector source ID)
         models: Comma-separated model names to use as council members.
-                Available: sonar, gpt61_sol, gpt6_astra, gemini4_carbon, gemini4_hydrogen, gemini_pro, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3.
-                Default: "gpt61_sol,claude_sonnet,gemini4_hydrogen" (3 models + synthesis = 4 Pro Searches)
-                Max-only: gpt6_astra, gemini4_carbon, claude_opus, claude_opus55, claude_fable52. Exclude these when pplx_usage shows a Pro subscription.
+                Available: sonar, gpt62_sol, gpt63_astra, gemini4_neon, gemini_helium, gemini_pro, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3.
+                Default: "gpt62_sol,claude_sonnet,gemini4_neon" (3 models + synthesis = 4 Pro Searches)
+                Max-only: gpt63_astra, claude_opus, claude_opus55, claude_fable52. Exclude these when pplx_usage shows a Pro subscription.
         synthesize: Whether to synthesize a consensus from all responses.
                     Set false to get only individual responses (saves 1 Sonar 2 call).
-        thinking: Enable extended thinking for council models (gpt61_sol, gpt6_astra, gemini4_carbon,
-                  gemini4_hydrogen, claude_sonnet, claude_opus, claude_opus55, claude_fable52, and
+        thinking: Enable extended thinking for council models (gpt62_sol, gpt63_astra, gemini4_neon,
+                  gemini_helium, claude_sonnet, claude_opus, claude_opus55, claude_fable52, and
                   grok47 support toggle; glm53 and kimi_k3 are always thinking).
         chairman: Model to use for synthesis (default: "sonar" / Sonar 2).
                   Non-sonar chairmen cost 1 extra Pro Search query.

@@ -48,10 +48,10 @@ class TestMappings:
             "auto",
             "sonar",
             "deep_research",
-            "gpt61_sol",
-            "gpt6_astra",
-            "gemini4_carbon",
-            "gemini4_hydrogen",
+            "gpt62_sol",
+            "gpt63_astra",
+            "gemini4_neon",
+            "gemini_helium",
             "gemini_pro",
             "claude_fable52",
             "grok47",
@@ -94,17 +94,16 @@ class TestMappings:
 
     def test_default_council_is_pro_compatible(self) -> None:
         assert getattr(shared, "COUNCIL_DEFAULT_MODEL_NAMES", None) == (
-            "gpt61_sol",
+            "gpt62_sol",
             "claude_sonnet",
-            "gemini4_hydrogen",
+            "gemini4_neon",
         )
-        assert getattr(shared, "COUNCIL_DEFAULT_MODELS_STR", None) == "gpt61_sol,claude_sonnet,gemini4_hydrogen"
+        assert getattr(shared, "COUNCIL_DEFAULT_MODELS_STR", None) == "gpt62_sol,claude_sonnet,gemini4_neon"
         assert not set(shared.COUNCIL_DEFAULT_MODEL_NAMES) & shared.MAX_ONLY_MODEL_NAMES
 
     def test_max_only_model_names_come_from_metadata(self) -> None:
         assert getattr(shared, "MAX_ONLY_MODEL_NAMES", None) == {
-            "gpt6_astra",
-            "gemini4_carbon",
+            "gpt63_astra",
             "claude_opus",
             "claude_opus55",
             "claude_fable52",
@@ -114,10 +113,10 @@ class TestMappings:
     def test_council_eligible_models_are_derived_from_metadata(self) -> None:
         assert getattr(shared, "COUNCIL_ELIGIBLE_MODEL_NAMES", None) == (
             "sonar",
-            "gpt61_sol",
-            "gpt6_astra",
-            "gemini4_carbon",
-            "gemini4_hydrogen",
+            "gpt62_sol",
+            "gpt63_astra",
+            "gemini4_neon",
+            "gemini_helium",
             "gemini_pro",
             "claude_sonnet",
             "claude_opus",
@@ -131,11 +130,11 @@ class TestMappings:
 
     def test_build_council_model_list_uses_metadata_display_names(self) -> None:
         assert hasattr(shared, "build_council_model_list")
-        models = shared.build_council_model_list(("sonar", "gpt61_sol", "claude_sonnet"))
-        assert [name for name, _ in models] == ["Sonar 2", "GPT-6.1 Sol", "Claude Sonnet 5.5"]
+        models = shared.build_council_model_list(("sonar", "gpt62_sol", "claude_sonnet"))
+        assert [name for name, _ in models] == ["Sonar 2", "GPT-6.2 Sol", "Claude Sonnet 5.5"]
         assert [model for _, model in models] == [
             Models.SONAR,
-            Models.GPT_61_SOL,
+            Models.GPT_62_SOL,
             Models.CLAUDE_55_SONNET,
         ]
 
@@ -281,16 +280,16 @@ class TestResolveModel:
 
     def test_gemini_pro_always_thinking(self) -> None:
         # gemini_pro has no non-thinking variant
-        assert resolve_model("gemini_pro") is Models.GEMINI_4_HYDROGEN_THINKING
+        assert resolve_model("gemini_pro") is Models.GEMINI_4_NEON_THINKING
 
     def test_new_generation_static_keys(self) -> None:
-        assert resolve_model("gpt61_sol") is Models.GPT_61_SOL
-        assert resolve_model("gpt61_sol", thinking=True) is Models.GPT_61_SOL_THINKING
-        assert resolve_model("gemini4_hydrogen") is Models.GEMINI_4_HYDROGEN
-        assert resolve_model("gemini4_hydrogen", thinking=True) is Models.GEMINI_4_HYDROGEN_THINKING
-        assert resolve_model("gemini4_carbon") is Models.GEMINI_4_CARBON
+        assert resolve_model("gpt62_sol") is Models.GPT_62_SOL
+        assert resolve_model("gpt62_sol", thinking=True) is Models.GPT_62_SOL_THINKING
+        assert resolve_model("gemini4_neon") is Models.GEMINI_4_NEON
+        assert resolve_model("gemini4_neon", thinking=True) is Models.GEMINI_4_NEON_THINKING
+        assert resolve_model("gemini_helium") is Models.GEMINI_HELIUM
         assert resolve_model("claude_fable52", thinking=True) is Models.CLAUDE_FABLE_52_THINKING
-        assert resolve_model("gpt6_astra", thinking=True) is Models.GPT_6_ASTRA_THINKING
+        assert resolve_model("gpt63_astra", thinking=True) is Models.GPT_63_ASTRA_THINKING
         assert resolve_model("claude_opus55") is Models.CLAUDE_55_OPUS
         assert resolve_model("grok47", thinking=True) is Models.GROK_47_THINKING
         assert resolve_model("glm53", thinking=True) is Models.GLM_5_3
@@ -338,7 +337,7 @@ class TestResolveModel:
         monkeypatch.setattr(catalog, "CATALOG_CACHE_FILE", tmp_path / "missing.json")
         monkeypatch.setattr(shared, "_lazy_refresh_catalog", lambda: False)  # offline
         assert resolve_model("definitely_not_a_model") is Models.BEST
-        assert resolve_model("gemini_pro", thinking=True) is Models.GEMINI_4_HYDROGEN_THINKING
+        assert resolve_model("gemini_pro", thinking=True) is Models.GEMINI_4_NEON_THINKING
 
     def test_nemotron_always_thinking(self) -> None:
         # nemotron is reasoning-only, always thinking

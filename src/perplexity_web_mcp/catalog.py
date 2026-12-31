@@ -20,7 +20,7 @@ from time import time
 from typing import Any
 
 from .constants import ENDPOINT_MODELS_CONFIG
-from .exceptions import AuthenticationError
+from .exceptions import HTTPError
 from .http import HTTPClient
 from .logging import get_logger
 from .models import Model
@@ -94,17 +94,21 @@ def parse_models_config(payload: dict[str, Any]) -> list[CatalogEntry]:
 
 
 def fetch_catalog(token: str | None = None) -> list[CatalogEntry]:
-    """Fetch and parse the live catalog. Raises on failure."""
+    """Fetch the account's picker when signed in, or the public picker otherwise."""
     session_token = token or load_token()
-    if not session_token:
-        raise AuthenticationError("No Perplexity session token available to fetch the model catalog.")
-
-    client = HTTPClient(session_token, requests_per_second=0, rotate_fingerprint=False, max_retries=2)
     try:
-        response = client.get(ENDPOINT_MODELS_CONFIG)
+        return _fetch_picker(session_token)
+    except HTTPError as exc:
+        if not session_token or exc.status_code not in (401, 403):
+            raise
+        _logger.warning("Perplexity rejected the session. Using the public model picker.")
+        return _fetch_picker(None)
+
+
+def _fetch_picker(session_token: str | None) -> list[CatalogEntry]:
+    with HTTPClient(session_token, requests_per_second=0, rotate_fingerprint=False, max_retries=2) as client:
+        response = client.get(ENDPOINT_MODELS_CONFIG, params={"config_schema": "v1"})
         payload = response.json()
-    finally:
-        client.close()
 
     entries = parse_models_config(payload)
     if not entries:
@@ -175,10 +179,11 @@ def cached_search_identifiers(path: Path | None = None) -> list[str]:
 def cached_live_model(name: str, thinking: bool = False, path: Path | None = None) -> Model | None:
     """Resolve a raw live identifier from the cache into a search Model."""
     identifiers = cached_search_identifiers(path=path)
-    if not identifiers:
-        return None
-    if thinking and f"{name}_thinking" in identifiers:
-        name = f"{name}_thinking"
     if name not in identifiers:
         return None
+    if thinking:
+        # GPT uses "_thinking", while Gemini, Claude and Grok use "thinking".
+        for variant in (f"{name}_thinking", f"{name}thinking"):
+            if variant in identifiers:
+                return Model(identifier=variant, mode="copilot")
     return Model(identifier=name, mode="copilot")

@@ -74,8 +74,8 @@ pwm --ai                                       # AI reference doc
 ## Models
 
 - `auto` / `sonar` (Sonar 2, API id `experimental`) / `deep_research`
-- `gpt61_sol` (+ thinking) / `gpt6_astra` (+ thinking, Max)
-- `gemini4_hydrogen` (+ thinking) / `gemini4_carbon` (+ thinking, Max)
+- `gpt62_sol` (+ thinking) / `gpt63_astra` (+ thinking, Max)
+- `gemini4_neon` (+ thinking) / `gemini_helium` (+ thinking)
 - `claude_sonnet` (Sonnet 5.5, + thinking)
 - `claude_opus` / `claude_opus55` (Opus 5.5, + thinking, Max)
 - `claude_fable52` (+ thinking, Max)

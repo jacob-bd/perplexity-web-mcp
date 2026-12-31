@@ -34,7 +34,7 @@ ENDPOINT_USER_SETTINGS: Final[str] = "/rest/user/settings"
 """Endpoint to fetch user settings, subscription info, and connector limits."""
 
 ENDPOINT_MODELS_CONFIG: Final[str] = "/rest/models/config"
-"""Endpoint returning the live, server-driven model catalog for the signed-in account."""
+"""Public model catalog, personalized when a session is available."""
 
 ENDPOINT_LIST_THREADS: Final[str] = "/rest/thread/list_ask_threads"
 """Endpoint to list the authenticated user's Perplexity thread history (paginated)."""

@@ -711,7 +711,7 @@ def council(query, models_str, thinking, source, no_synthesis, chairman, json_ou
     \b
     Examples:
       pwm council "What are best practices for microservices?"
-      pwm council "Compare Rust and Go" -m gpt61_sol,claude_sonnet
+      pwm council "Compare Rust and Go" -m gpt62_sol,claude_sonnet
       pwm council "Explain quantum computing" -s academic --thinking
       pwm council "React vs Vue" --chairman claude_sonnet
       pwm council "React vs Vue" --no-synthesis --json
@@ -1080,7 +1080,9 @@ def _cmd_connectors_list(refresh: bool = False) -> int:
 @click.option("--refresh", is_flag=True, help="Force a fresh fetch from the live Perplexity catalog.")
 @click.option("--json", "as_json", is_flag=True, help="Emit machine-readable JSON.")
 def models(refresh, as_json):
-    """List search models from the live Perplexity catalog (FREE).
+    """List search models and tiers without using query quota.
+
+    Shows the public picker when signed out. Use --refresh after signing in.
 
     \b
     Examples:
@@ -1303,7 +1305,7 @@ def hack(ctx, tool, extra_args):
     \b
     Examples:
       pwm hack claude
-      pwm hack claude -m gpt52
+      pwm hack claude -m gpt62_sol
     """
     from perplexity_web_mcp.cli.hack import cmd_hack
 

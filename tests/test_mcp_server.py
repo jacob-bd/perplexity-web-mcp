@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 import ctypes
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -10,7 +12,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from perplexity_web_mcp import shared
+from perplexity_web_mcp import catalog, shared
 from perplexity_web_mcp.exceptions import FileUploadError, FileValidationError
 from perplexity_web_mcp.mcp import server
 from perplexity_web_mcp.models import Models
@@ -19,14 +21,14 @@ from perplexity_web_mcp.shared import resolve_model
 
 def test_current_model_tools_route_to_live_identifiers() -> None:
     cases = (
-        (server.pplx_gpt61_sol, Models.GPT_61_SOL),
-        (server.pplx_gpt61_sol_thinking, Models.GPT_61_SOL_THINKING),
-        (server.pplx_gpt6_astra, Models.GPT_6_ASTRA),
-        (server.pplx_gpt6_astra_thinking, Models.GPT_6_ASTRA_THINKING),
-        (server.pplx_gemini4_carbon, Models.GEMINI_4_CARBON),
-        (server.pplx_gemini4_carbon_thinking, Models.GEMINI_4_CARBON_THINKING),
-        (server.pplx_gemini4_hydrogen, Models.GEMINI_4_HYDROGEN),
-        (server.pplx_gemini4_hydrogen_thinking, Models.GEMINI_4_HYDROGEN_THINKING),
+        (server.pplx_gpt62_sol, Models.GPT_62_SOL),
+        (server.pplx_gpt62_sol_thinking, Models.GPT_62_SOL_THINKING),
+        (server.pplx_gpt63_astra, Models.GPT_63_ASTRA),
+        (server.pplx_gpt63_astra_thinking, Models.GPT_63_ASTRA_THINKING),
+        (server.pplx_gemini_helium, Models.GEMINI_HELIUM),
+        (server.pplx_gemini_helium_thinking, Models.GEMINI_HELIUM_THINKING),
+        (server.pplx_gemini4_neon, Models.GEMINI_4_NEON),
+        (server.pplx_gemini4_neon_thinking, Models.GEMINI_4_NEON_THINKING),
         (server.pplx_claude_sonnet, Models.CLAUDE_55_SONNET),
         (server.pplx_claude_sonnet_think, Models.CLAUDE_55_SONNET_THINKING),
         (server.pplx_claude_opus, Models.CLAUDE_55_OPUS),
@@ -44,6 +46,18 @@ def test_current_model_tools_route_to_live_identifiers() -> None:
         for tool, model in cases:
             assert tool.fn("question", "none", "conversation") == "ok"
             mock_ask.assert_called_with("question", model, "none", "conversation")
+
+
+def test_query_accepts_live_picker_identifiers_with_thinking(tmp_path, monkeypatch) -> None:
+    snapshot = Path(__file__).resolve().parents[1] / "scripts" / "reference_model_config.json"
+    entries = catalog.parse_models_config(json.loads(snapshot.read_text(encoding="utf-8")))
+    monkeypatch.setattr(catalog, "CATALOG_CACHE_FILE", tmp_path / "models.json")
+    assert catalog.save_catalog(entries)
+
+    # Exercise FastMCP validation as well as the underlying query function.
+    with patch.object(server, "ask", return_value="ok") as ask:
+        asyncio.run(server.pplx_query.run({"query": "question", "model": "geminineon", "thinking": True}))
+        assert ask.call_args.args[1] == Models.GEMINI_4_NEON_THINKING
 
 
 def test_smart_query_forwards_conversation_id() -> None:
@@ -66,6 +80,14 @@ def test_removed_model_tools_are_not_exposed() -> None:
         "pplx_gpt55_thinking",
         "pplx_gpt56_terra",
         "pplx_gpt56_sol",
+        "pplx_gpt61_sol",
+        "pplx_gpt61_sol_thinking",
+        "pplx_gpt6_astra",
+        "pplx_gpt6_astra_thinking",
+        "pplx_gemini4_carbon",
+        "pplx_gemini4_carbon_thinking",
+        "pplx_gemini4_hydrogen",
+        "pplx_gemini4_hydrogen_thinking",
         "pplx_grok45",
         "pplx_gemini_pro_think",
         "pplx_glm52",
@@ -339,8 +361,8 @@ class TestPplxQueryPreferences:
             patch.object(server, "load_preferences", return_value=prefs),
             patch.object(server, "ask", return_value="ok") as mock_ask,
         ):
-            assert server.pplx_query.fn("question", model="gpt61_sol") == "ok"
-        assert mock_ask.call_args.args[1] == resolve_model("gpt61_sol", thinking=True)
+            assert server.pplx_query.fn("question", model="gpt62_sol") == "ok"
+        assert mock_ask.call_args.args[1] == resolve_model("gpt62_sol", thinking=True)
         assert mock_ask.call_args.args[2] == "academic"
 
     def test_explicit_model_beats_saved_preference(self) -> None:

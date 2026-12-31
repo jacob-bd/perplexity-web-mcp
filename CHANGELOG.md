@@ -4,6 +4,17 @@ All notable changes to **perplexity-web-mcp-cli** are documented in this file.
 
 ---
 
+## [Unreleased]
+
+### Changed
+
+- Updated the search picker to match [Perplexity's public catalog](https://www.perplexity.ai/rest/models/config?config_schema=v1) on December 31, 2026. GPT-6.2 Sol, Gemini 4 Neon, and Gemini Helium require Pro or higher. GPT-6.3 Astra requires Max. All four support optional thinking.
+- The default Model Council now uses GPT-6.2 Sol, Claude Sonnet 5.5, and Gemini 4 Neon. The `gemini_pro` shortcut selects Gemini 4 Neon with thinking enabled.
+- Update saved defaults and scripts that use `gpt61_sol`, `gpt6_astra`, `gemini4_hydrogen`, or `gemini4_carbon`. The corresponding new keys are `gpt62_sol`, `gpt63_astra`, `gemini4_neon`, and `gemini_helium`. The model-specific MCP tools use the same keys with a `pplx_` prefix.
+- `pwm models` can now fetch the public catalog without a login. MCP accepts live search identifiers, and thinking mode works with Gemini's raw identifiers.
+
+---
+
 ## [0.17.1] - 2026-11-19
 
 ### Fixed

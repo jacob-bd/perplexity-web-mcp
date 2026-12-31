@@ -4,6 +4,8 @@ Complete list of models available through Perplexity Web MCP.
 
 The catalog is server-driven. Run `pwm models` (free, no query quota) to print the live list and
 current tier labels; every identifier it shows is accepted by `pwm ask -m` and `pplx_query`.
+The command works while signed out using Perplexity's public catalog. When signed in,
+`pwm models --refresh` refreshes the account-specific view.
 
 When no model is specified: `pwm ask` uses quota-aware auto routing, `pwm chat` defaults to
 `sonar` (or a saved preference), and `pplx_query` uses a saved `pwm config` preference when
@@ -11,13 +13,13 @@ present, otherwise `auto`.
 
 ## Model Details
 
-### auto (Perplexity Best)
+### auto (Automatic selection)
 
-- **Identifier:** `pplx_pro`
+- **Identifier:** `turbo` for concise search, `pplx_pro` for Perplexity Best
 - **Thinking:** No
 - **CLI:** `pwm ask "query" -m auto`
 - **MCP:** `pplx_ask(query)` or `pplx_query(query, model="auto")`
-- **Notes:** Perplexity auto-selects the optimal model for the query.
+- **Notes:** `pwm ask -m auto` uses quota-aware routing. `pplx_query(model="auto")` uses concise search. `pplx_ask` uses Best.
 
 ### sonar (Perplexity Sonar 2)
 
@@ -35,37 +37,37 @@ present, otherwise `auto`.
 - **MCP:** `pplx_deep_research(query)` or `pplx_query(query, model="deep_research")`
 - **Notes:** Produces in-depth reports with charts and extensive sources. Uses a separate **monthly** quota (not the weekly Pro Search pool). Use sparingly.
 
-### gpt61_sol (OpenAI GPT-6.1 Sol)
+### gpt62_sol (OpenAI GPT-6.2 Sol)
 
-- **Identifier:** `gpt6_1_sol` / `gpt6_1_sol_thinking`
+- **Identifier:** `gpt6_2_sol` / `gpt6_2_sol_thinking`
 - **Thinking:** Toggle (use `-t` flag or `thinking=True`)
-- **CLI:** `pwm ask "query" -m gpt61_sol` or `pwm ask "query" -m gpt61_sol -t`
-- **MCP:** `pplx_gpt61_sol(query)` or `pplx_gpt61_sol_thinking(query)`
+- **CLI:** `pwm ask "query" -m gpt62_sol` or `pwm ask "query" -m gpt62_sol -t`
+- **MCP:** `pplx_gpt62_sol(query)` or `pplx_gpt62_sol_thinking(query)`
 - **Notes:** OpenAI's versatile model.
 
-### gpt6_astra (OpenAI GPT-6 Astra)
+### gpt63_astra (OpenAI GPT-6.3 Astra)
 
-- **Identifier:** `gpt6_astra` / `gpt6_astra_thinking`
+- **Identifier:** `gpt6_3_astra` / `gpt6_3_astra_thinking`
 - **Thinking:** Toggle (use `-t` flag or `thinking=True`)
-- **CLI:** `pwm ask "query" -m gpt6_astra` or `pwm ask "query" -m gpt6_astra -t`
-- **MCP:** `pplx_gpt6_astra(query)` or `pplx_gpt6_astra_thinking(query)`
+- **CLI:** `pwm ask "query" -m gpt63_astra` or `pwm ask "query" -m gpt63_astra -t`
+- **MCP:** `pplx_gpt63_astra(query)` or `pplx_gpt63_astra_thinking(query)`
 - **Notes:** OpenAI's most capable model. Requires Perplexity **Max** subscription tier.
 
-### gemini4_carbon (Google Gemini 4 Carbon)
+### gemini4_neon (Google Gemini 4 Neon)
 
-- **Identifier:** `gemini4carbon` / `gemini4carbonthinking`
+- **Identifier:** `geminineon` / `geminineonthinking`
 - **Thinking:** Toggle (use `-t` flag or `thinking=True`)
-- **CLI:** `pwm ask "query" -m gemini4_carbon` or `pwm ask "query" -m gemini4_carbon -t`
-- **MCP:** `pplx_gemini4_carbon(query)` or `pplx_gemini4_carbon_thinking(query)`
-- **Notes:** Google's most powerful model. Requires Perplexity **Max** subscription tier.
+- **CLI:** `pwm ask "query" -m gemini4_neon` or `pwm ask "query" -m gemini4_neon -t`
+- **MCP:** `pplx_gemini4_neon(query)` or `pplx_gemini4_neon_thinking(query)`
+- **Notes:** The legacy `gemini_pro` shortcut selects Gemini 4 Neon with thinking enabled.
 
-### gemini4_hydrogen (Google Gemini 4 Hydrogen)
+### gemini_helium (Google Gemini Helium)
 
-- **Identifier:** `gemini4hydrogen` / `gemini4hydrogenthinking`
+- **Identifier:** `geminihelium` / `geminiheliumthinking`
 - **Thinking:** Toggle (use `-t` flag or `thinking=True`)
-- **CLI:** `pwm ask "query" -m gemini4_hydrogen` or `pwm ask "query" -m gemini4_hydrogen -t`
-- **MCP:** `pplx_gemini4_hydrogen(query)` or `pplx_gemini4_hydrogen_thinking(query)`
-- **Notes:** Google's latest model, labelled New in the picker. `gemini_pro` remains a legacy alias for this model.
+- **CLI:** `pwm ask "query" -m gemini_helium` or `pwm ask "query" -m gemini_helium -t`
+- **MCP:** `pplx_gemini_helium(query)` or `pplx_gemini_helium_thinking(query)`
+- **Notes:** Labelled New in the picker.
 
 ### claude_sonnet (Anthropic Claude Sonnet 5.5)
 
@@ -132,8 +134,8 @@ present, otherwise `auto`.
 
 ## Subscription Tiers
 
-| Tier | Cost    | Pro Search  | Deep Research | Claude Opus 5.5 | GPT-6 Astra |
-| ---- | ------- | ----------- | ------------- | --------------- | ----------- |
-| Free | $0      | 3/day       | 1/month       | No              | No          |
-| Pro  | $20/mo  | Weekly pool | Monthly pool  | No              | No          |
-| Max  | $200/mo | Weekly pool | Monthly pool  | Yes             | Yes         |
+| Tier | Cost    | Pro Search  | Deep Research | Claude Opus 5.5 | GPT-6.3 Astra |
+| ---- | ------- | ----------- | ------------- | --------------- | ------------- |
+| Free | $0      | 3/day       | 1/month       | No              | No            |
+| Pro  | $20/mo  | Weekly pool | Monthly pool  | No              | No            |
+| Max  | $200/mo | Weekly pool | Monthly pool  | Yes             | Yes           |

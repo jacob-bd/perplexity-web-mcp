@@ -81,8 +81,10 @@ class ModelResolutionError(ValueError):
 
 
 MODEL_METADATA: dict[str, ModelDefinition] = {
-    "auto": ModelDefinition(Models.AUTO, None, "Auto (Concise)", "Perplexity", council_eligible=False),
-    "sonar": ModelDefinition(Models.SONAR, None, "Sonar 2", "Perplexity"),
+    "auto": ModelDefinition(
+        Models.AUTO, None, "Auto (Concise)", "Perplexity", minimum_tier="free", council_eligible=False
+    ),
+    "sonar": ModelDefinition(Models.SONAR, None, "Sonar 2", "Perplexity", minimum_tier="free"),
     "deep_research": ModelDefinition(
         Models.DEEP_RESEARCH,
         None,
@@ -90,36 +92,35 @@ MODEL_METADATA: dict[str, ModelDefinition] = {
         "Perplexity",
         council_eligible=False,
     ),
-    "gpt61_sol": ModelDefinition(
-        Models.GPT_61_SOL,
-        Models.GPT_61_SOL_THINKING,
-        "GPT-6.1 Sol",
+    "gpt62_sol": ModelDefinition(
+        Models.GPT_62_SOL,
+        Models.GPT_62_SOL_THINKING,
+        "GPT-6.2 Sol",
         "OpenAI",
     ),
-    "gpt6_astra": ModelDefinition(
-        Models.GPT_6_ASTRA,
-        Models.GPT_6_ASTRA_THINKING,
-        "GPT-6 Astra",
+    "gpt63_astra": ModelDefinition(
+        Models.GPT_63_ASTRA,
+        Models.GPT_63_ASTRA_THINKING,
+        "GPT-6.3 Astra",
         "OpenAI",
         minimum_tier="max",
     ),
-    "gemini4_carbon": ModelDefinition(
-        Models.GEMINI_4_CARBON,
-        Models.GEMINI_4_CARBON_THINKING,
-        "Gemini 4 Carbon",
+    "gemini4_neon": ModelDefinition(
+        Models.GEMINI_4_NEON,
+        Models.GEMINI_4_NEON_THINKING,
+        "Gemini 4 Neon",
         "Google",
-        minimum_tier="max",
     ),
-    "gemini4_hydrogen": ModelDefinition(
-        Models.GEMINI_4_HYDROGEN,
-        Models.GEMINI_4_HYDROGEN_THINKING,
-        "Gemini 4 Hydrogen",
+    "gemini_helium": ModelDefinition(
+        Models.GEMINI_HELIUM,
+        Models.GEMINI_HELIUM_THINKING,
+        "Gemini Helium",
         "Google",
     ),
     "gemini_pro": ModelDefinition(
-        Models.GEMINI_4_HYDROGEN_THINKING,
-        Models.GEMINI_4_HYDROGEN_THINKING,
-        "Gemini 4 Hydrogen",
+        Models.GEMINI_4_NEON_THINKING,
+        Models.GEMINI_4_NEON_THINKING,
+        "Gemini 4 Neon",
         "Google",
     ),
     "claude_sonnet": ModelDefinition(
@@ -174,10 +175,10 @@ ModelName = Literal[
     "auto",
     "sonar",
     "deep_research",
-    "gpt61_sol",
-    "gpt6_astra",
-    "gemini4_carbon",
-    "gemini4_hydrogen",
+    "gpt62_sol",
+    "gpt63_astra",
+    "gemini4_neon",
+    "gemini_helium",
     "gemini_pro",
     "claude_sonnet",
     "claude_opus",
@@ -230,7 +231,7 @@ COUNCIL_ELIGIBLE_MODEL_NAMES: tuple[str, ...] = tuple(
     name for name, definition in MODEL_METADATA.items() if definition.council_eligible
 )
 
-COUNCIL_DEFAULT_MODEL_NAMES: tuple[str, ...] = ("gpt61_sol", "claude_sonnet", "gemini4_hydrogen")
+COUNCIL_DEFAULT_MODEL_NAMES: tuple[str, ...] = ("gpt62_sol", "claude_sonnet", "gemini4_neon")
 COUNCIL_DEFAULT_MODELS_STR = ",".join(COUNCIL_DEFAULT_MODEL_NAMES)
 
 
@@ -304,8 +305,8 @@ def resolve_model(name: str, thinking: bool = False) -> Model:
     degrades to Models.BEST so a valid-but-uncached name is never rejected.
 
     Args:
-        name: Model name key (e.g. "gpt61_sol", "claude_sonnet") or a live
-            catalog identifier (e.g. "gpt6_1_sol").
+        name: Model name key (e.g. "gpt62_sol", "claude_sonnet") or a live
+            catalog identifier (e.g. "gpt6_2_sol").
         thinking: Whether to use the thinking variant if available.
 
     Returns:
@@ -949,7 +950,7 @@ def council_ask(
     Args:
         query: The question to ask all models.
         models: List of (display_name, Model) tuples. Defaults to
-                GPT-6.1 Sol, Claude Sonnet 5.5, and Gemini 4 Hydrogen.
+                GPT-6.2 Sol, Claude Sonnet 5.5, and Gemini 4 Neon.
         source_focus: Source focus for all queries.
         synthesize: Whether to run Sonar 2 synthesis (default chairman; still a web query).
         thinking: Use thinking model variants for default council members.

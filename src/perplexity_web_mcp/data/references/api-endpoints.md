@@ -80,11 +80,11 @@ The API server accepts many model name variants:
 | `claude-fable-5-2`, `claude-5-2-fable`             | Claude Fable 5.2 (Max tier)   |
 | `claude-sonnet-5`, `claude-3-5-sonnet` (legacy)    | Claude Sonnet 5.5             |
 | `claude-opus-4-8`, `claude-3-opus` (legacy)        | Claude Opus 5.5               |
-| `gpt-6.1-sol`, `gpt-6-1-sol`, `gpt61_sol`          | GPT-6.1 Sol (versatile)       |
-| `gpt-6-astra`, `gpt6_astra`                        | GPT-6 Astra (Max tier)        |
+| `gpt-6.2-sol`, `gpt-6-2-sol`, `gpt62_sol`          | GPT-6.2 Sol (versatile)       |
+| `gpt-6.3-astra`, `gpt-6-3-astra`, `gpt63_astra`    | GPT-6.3 Astra (Max tier)      |
 | `grok-4.7`, `grok-4-7`, `grok47`                   | Grok 4.7                      |
-| `gemini-4-carbon`, `gemini4carbon`                 | Gemini 4 Carbon (Max tier)    |
-| `gemini-4-hydrogen`, `gemini4hydrogen`             | Gemini 4 Hydrogen             |
+| `gemini-4-neon`, `gemini4_neon`, `geminineon`      | Gemini 4 Neon                 |
+| `gemini-helium`, `gemini_helium`, `geminihelium`   | Gemini Helium                 |
 | `nemotron-3.5-super-vl`, `nemotron`                | Nemotron 3.5 Super VL         |
 | `glm-5.3`, `glm-5-3`, `glm53`, `glm`               | GLM 5.3                       |
 | `kimi-k3`                                          | Kimi K3                       |
@@ -102,9 +102,9 @@ export ANTHROPIC_BASE_URL=http://localhost:8080
 export ANTHROPIC_AUTH_TOKEN=perplexity
 
 # 3. Run Claude Code with any model
-claude --model gpt-5.6-terra
-claude --model claude-sonnet-5-0
-claude --model gemini-3-pro
+claude --model gpt-6.2-sol
+claude --model claude-sonnet-5-5
+claude --model gemini-4-neon
 ```
 
 ## OpenAI SDK Integration
@@ -123,7 +123,7 @@ from openai import OpenAI
 
 client = OpenAI()
 response = client.chat.completions.create(
-    model="gpt-5.6-terra",
+    model="gpt-6.2-sol",
     messages=[{"role": "user", "content": "Hello!"}],
 )
 print(response.choices[0].message.content)

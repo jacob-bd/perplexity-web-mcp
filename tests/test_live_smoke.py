@@ -54,5 +54,5 @@ def test_exception_fails_without_stopping_other_cases(monkeypatch, capsys) -> No
 
 def test_unknown_case_is_a_usage_error(monkeypatch, capsys) -> None:
     monkeypatch.setattr(live_smoke, "ask", pytest.fail)
-    assert live_smoke.main(["live_smoke.py", "--models", "gpt61_sol"]) == 2
+    assert live_smoke.main(["live_smoke.py", "--models", "gpt62_sol"]) == 2
     assert "Unknown or empty smoke case" in capsys.readouterr().err

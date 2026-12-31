@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from perplexity_web_mcp.api.server import AVAILABLE_MODELS, get_model
+from perplexity_web_mcp.api.server import AVAILABLE_MODELS, MODEL_MAP, get_model
 from perplexity_web_mcp.models import Models
 
 
@@ -36,25 +36,32 @@ def test_available_models_include_current_sonnet_and_glm() -> None:
 
 
 def test_openai_and_xai_aliases_route_to_current_models() -> None:
-    assert get_model("gpt-6.1-sol") is Models.GPT_61_SOL
-    assert get_model("gpt61_sol", thinking=True) is Models.GPT_61_SOL_THINKING
-    assert get_model("gpt-6-astra") is Models.GPT_6_ASTRA
-    assert get_model("gpt6_astra", thinking=True) is Models.GPT_6_ASTRA_THINKING
+    assert get_model("gpt-6.2-sol") is Models.GPT_62_SOL
+    assert get_model("gpt-6-2-sol", thinking=True) is Models.GPT_62_SOL_THINKING
+    assert get_model("gpt62_sol") is Models.GPT_62_SOL
+    assert get_model("gpt6_2_sol", thinking=True) is Models.GPT_62_SOL_THINKING
+    assert get_model("gpt-6.3-astra") is Models.GPT_63_ASTRA
+    assert get_model("gpt-6-3-astra", thinking=True) is Models.GPT_63_ASTRA_THINKING
+    assert get_model("gpt63_astra") is Models.GPT_63_ASTRA
+    assert get_model("gpt6_3_astra", thinking=True) is Models.GPT_63_ASTRA_THINKING
     assert get_model("grok-4.7") is Models.GROK_47
     assert get_model("grok47", thinking=True) is Models.GROK_47_THINKING
 
 
 def test_available_models_match_current_gpt_and_grok_roster() -> None:
     ids = {model["id"] for model in AVAILABLE_MODELS}
-    assert {"gpt-6.1-sol", "gpt-6-astra", "grok-4.7"} <= ids
-    assert {"gpt-5.6-terra", "gpt-5.6-sol", "grok-4.5"}.isdisjoint(ids)
+    assert {"gpt-6.2-sol", "gpt-6.3-astra", "grok-4.7"} <= ids
+    assert {"gpt-6.1-sol", "gpt-6-astra", "gpt-5.6-terra", "gpt-5.6-sol", "grok-4.5"}.isdisjoint(ids)
+    assert {"gpt-6.1-sol", "gpt6_1_sol", "gpt-6-astra", "gpt6_astra"}.isdisjoint(MODEL_MAP)
 
 
 def test_gemini_nemotron_and_fable_aliases_route_to_current_models() -> None:
-    assert get_model("gemini-4-carbon") is Models.GEMINI_4_CARBON
-    assert get_model("gemini4carbon", thinking=True) is Models.GEMINI_4_CARBON_THINKING
-    assert get_model("gemini-4-hydrogen") is Models.GEMINI_4_HYDROGEN
-    assert get_model("gemini4hydrogen", thinking=True) is Models.GEMINI_4_HYDROGEN_THINKING
+    assert get_model("gemini-helium") is Models.GEMINI_HELIUM
+    assert get_model("gemini_helium", thinking=True) is Models.GEMINI_HELIUM_THINKING
+    assert get_model("geminihelium") is Models.GEMINI_HELIUM
+    assert get_model("gemini-4-neon") is Models.GEMINI_4_NEON
+    assert get_model("gemini4_neon", thinking=True) is Models.GEMINI_4_NEON_THINKING
+    assert get_model("geminineon") is Models.GEMINI_4_NEON
     assert get_model("nemotron-3.5-super-vl") is Models.NEMOTRON_3_5_SUPER
     assert get_model("nemotron") is Models.NEMOTRON_3_5_SUPER
     assert get_model("claude-fable-5-2") is Models.CLAUDE_FABLE_52
@@ -64,8 +71,8 @@ def test_gemini_nemotron_and_fable_aliases_route_to_current_models() -> None:
 def test_available_models_include_new_generation() -> None:
     ids = {model["id"] for model in AVAILABLE_MODELS}
     assert {
-        "gemini-4-carbon",
-        "gemini-4-hydrogen",
+        "gemini-helium",
+        "gemini-4-neon",
         "claude-opus-5-5",
         "claude-fable-5-2",
         "grok-4.7",
@@ -73,6 +80,8 @@ def test_available_models_include_new_generation() -> None:
         "glm-5.3",
         "nemotron-3.5-super-vl",
     } <= ids
+    assert {"gemini-4-carbon", "gemini-4-hydrogen"}.isdisjoint(ids)
+    assert {"gemini-4-carbon", "gemini4carbon", "gemini-4-hydrogen", "gemini4hydrogen"}.isdisjoint(MODEL_MAP)
 
 
 def test_get_model_uses_live_catalog_fallback(monkeypatch) -> None:

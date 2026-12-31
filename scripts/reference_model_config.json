@@ -40,7 +40,7 @@
     "gpt56_sol": {
       "label": "GPT-5.6 Sol",
       "short_name": null,
-      "description": "OpenAI's most powerful model",
+      "description": "GPT-5.6 Sol from OpenAI",
       "mode": "search",
       "provider": "OPENAI",
       "computer_effort": null,
@@ -49,7 +49,61 @@
     "gpt56_sol_thinking": {
       "label": "GPT-5.6 Sol Thinking",
       "short_name": null,
-      "description": "OpenAI's most powerful model with thinking",
+      "description": "GPT-5.6 Sol with thinking from OpenAI",
+      "mode": "search",
+      "provider": "OPENAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "gpt6_2_sol": {
+      "label": "GPT-6.2 Sol",
+      "short_name": null,
+      "description": "OpenAI's versatile model",
+      "mode": "search",
+      "provider": "OPENAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "gpt6_2_sol_thinking": {
+      "label": "GPT-6.2 Sol Thinking",
+      "short_name": null,
+      "description": "OpenAI's versatile model with thinking",
+      "mode": "search",
+      "provider": "OPENAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "gpt6_2_astra": {
+      "label": "GPT-6.2 Astra",
+      "short_name": null,
+      "description": "OpenAI's most capable model",
+      "mode": "search",
+      "provider": "OPENAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "gpt6_2_astra_thinking": {
+      "label": "GPT-6.2 Astra Thinking",
+      "short_name": null,
+      "description": "OpenAI's most capable model with thinking",
+      "mode": "search",
+      "provider": "OPENAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "gpt6_3_astra": {
+      "label": "GPT-6.3 Astra",
+      "short_name": null,
+      "description": "OpenAI's most capable model",
+      "mode": "search",
+      "provider": "OPENAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "gpt6_3_astra_thinking": {
+      "label": "GPT-6.3 Astra Thinking",
+      "short_name": null,
+      "description": "OpenAI's most capable model with thinking",
       "mode": "search",
       "provider": "OPENAI",
       "computer_effort": null,
@@ -94,7 +148,7 @@
     "gpt6_astra": {
       "label": "GPT-6 Astra",
       "short_name": null,
-      "description": "OpenAI's most capable model",
+      "description": "GPT-6 Astra from OpenAI",
       "mode": "search",
       "provider": "OPENAI",
       "computer_effort": null,
@@ -103,7 +157,7 @@
     "gpt6_astra_thinking": {
       "label": "GPT-6 Astra Thinking",
       "short_name": null,
-      "description": "OpenAI's most capable model with thinking",
+      "description": "GPT-6 Astra with thinking from OpenAI",
       "mode": "search",
       "provider": "OPENAI",
       "computer_effort": null,
@@ -130,7 +184,7 @@
     "gemini4argon": {
       "label": "Gemini 4 Argon",
       "short_name": null,
-      "description": "Google's most powerful model",
+      "description": "Gemini 4 Argon from Google",
       "mode": "search",
       "provider": "GOOGLE",
       "computer_effort": null,
@@ -139,7 +193,7 @@
     "gemini4argonthinking": {
       "label": "Gemini 4 Argon Thinking",
       "short_name": null,
-      "description": "Google's most powerful model with thinking",
+      "description": "Gemini 4 Argon with thinking from Google",
       "mode": "search",
       "provider": "GOOGLE",
       "computer_effort": null,
@@ -163,10 +217,28 @@
       "computer_effort": null,
       "replaced_by": null
     },
+    "geminineon": {
+      "label": "Gemini 4 Neon",
+      "short_name": null,
+      "description": "Google's latest model",
+      "mode": "search",
+      "provider": "GOOGLE",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "geminineonthinking": {
+      "label": "Gemini 4 Neon Thinking",
+      "short_name": null,
+      "description": "Google's latest model with thinking",
+      "mode": "search",
+      "provider": "GOOGLE",
+      "computer_effort": null,
+      "replaced_by": null
+    },
     "gemini4hydrogen": {
       "label": "Gemini 4 Hydrogen",
       "short_name": null,
-      "description": "Google's latest model",
+      "description": "Gemini 4 Hydrogen from Google",
       "mode": "search",
       "provider": "GOOGLE",
       "computer_effort": null,
@@ -175,7 +247,25 @@
     "gemini4hydrogenthinking": {
       "label": "Gemini 4 Hydrogen Thinking",
       "short_name": null,
-      "description": "Google's latest model with thinking",
+      "description": "Gemini 4 Hydrogen with thinking from Google",
+      "mode": "search",
+      "provider": "GOOGLE",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "geminihelium": {
+      "label": "Gemini Helium",
+      "short_name": null,
+      "description": "Gemini Helium from Google",
+      "mode": "search",
+      "provider": "GOOGLE",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "geminiheliumthinking": {
+      "label": "Gemini Helium Thinking",
+      "short_name": null,
+      "description": "Gemini Helium with thinking from Google",
       "mode": "search",
       "provider": "GOOGLE",
       "computer_effort": null,
@@ -211,6 +301,24 @@
     "claude55sonnetthinking": {
       "label": "Claude Sonnet 5.5 Thinking",
       "short_name": "Sonnet 5.5",
+      "description": "Anthropic's newest reasoning model",
+      "mode": "search",
+      "provider": "ANTHROPIC",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "claude56sonnet": {
+      "label": "Claude Sonnet 5.6",
+      "short_name": "Sonnet 5.6",
+      "description": "Anthropic's fast model",
+      "mode": "search",
+      "provider": "ANTHROPIC",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "claude56sonnetthinking": {
+      "label": "Claude Sonnet 5.6 Thinking",
+      "short_name": "Sonnet 5.6",
       "description": "Anthropic's newest reasoning model",
       "mode": "search",
       "provider": "ANTHROPIC",
@@ -253,10 +361,28 @@
       "computer_effort": null,
       "replaced_by": null
     },
+    "claude56opus": {
+      "label": "Claude Opus 5.6",
+      "short_name": "Opus 5.6",
+      "description": "Anthropic's latest model",
+      "mode": "search",
+      "provider": "ANTHROPIC",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "claude56opusthinking": {
+      "label": "Claude Opus 5.6 Thinking",
+      "short_name": "Opus 5.6",
+      "description": "Anthropic's latest model with thinking",
+      "mode": "search",
+      "provider": "ANTHROPIC",
+      "computer_effort": null,
+      "replaced_by": null
+    },
     "claudefable51": {
       "label": "Claude Fable 5.1",
       "short_name": "Fable 5.1",
-      "description": "Anthropic's most capable model",
+      "description": "Claude Fable 5.1 from Anthropic",
       "mode": "search",
       "provider": "ANTHROPIC",
       "computer_effort": null,
@@ -265,7 +391,7 @@
     "claudefable51thinking": {
       "label": "Claude Fable 5.1 Thinking",
       "short_name": "Fable 5.1",
-      "description": "Anthropic's most capable model with thinking",
+      "description": "Claude Fable 5.1 with thinking from Anthropic",
       "mode": "search",
       "provider": "ANTHROPIC",
       "computer_effort": null,
@@ -328,7 +454,7 @@
     "grok46low": {
       "label": "Grok 4.6",
       "short_name": null,
-      "description": "xAI's most advanced model",
+      "description": "Grok 4.6 from xAI",
       "mode": "search",
       "provider": "XAI",
       "computer_effort": null,
@@ -337,7 +463,7 @@
     "grok46medium": {
       "label": "Grok 4.6 Thinking",
       "short_name": null,
-      "description": "xAI's most advanced model",
+      "description": "Grok 4.6 from xAI",
       "mode": "search",
       "provider": "XAI",
       "computer_effort": null,
@@ -811,6 +937,24 @@
       "computer_effort": null,
       "replaced_by": null
     },
+    "claude50opus": {
+      "label": "Claude Opus 5",
+      "short_name": null,
+      "description": "Anthropic's most advanced model",
+      "mode": "search",
+      "provider": "ANTHROPIC",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "claude50opusthinking": {
+      "label": "Claude Opus 5 Thinking",
+      "short_name": null,
+      "description": "Anthropic's most advanced model with thinking",
+      "mode": "search",
+      "provider": "ANTHROPIC",
+      "computer_effort": null,
+      "replaced_by": null
+    },
     "claude45sonnet": {
       "label": "Claude Sonnet 4.5",
       "short_name": null,
@@ -898,6 +1042,33 @@
       "description": "Moonshot AI's latest model with Thinking",
       "mode": "search",
       "provider": "MOONSHOT_AI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "kimik3": {
+      "label": "Kimi K3",
+      "short_name": null,
+      "description": "Moonshot AI's latest model",
+      "mode": "search",
+      "provider": "MOONSHOT_AI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "deepseekv4prothinking": {
+      "label": "DeepSeek V4 Pro Thinking",
+      "short_name": null,
+      "description": "DeepSeek's latest model with thinking",
+      "mode": "search",
+      "provider": "DEEPSEEK",
+      "computer_effort": null,
+      "replaced_by": null
+    },
+    "deepseekv4flashthinking": {
+      "label": "DeepSeek V4 Flash Thinking",
+      "short_name": null,
+      "description": "DeepSeek's fast model with thinking",
+      "mode": "search",
+      "provider": "DEEPSEEK",
       "computer_effort": null,
       "replaced_by": null
     },
@@ -1117,26 +1288,128 @@
       "computer_effort": null,
       "replaced_by": null
     },
-    "pplx_asi_astra": {
-      "label": "GPT-6 Astra",
+    "pplx_asi_gpt_6_2_astra": {
+      "label": "GPT-6.2 Astra",
       "short_name": "Astra",
-      "description": "Computer powered by Astra",
+      "description": "Computer powered by GPT-6.2 Astra",
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": "pplx_asi_gpt_6_3_astra"
+    },
+    "pplx_asi_gpt_6_2_astra_fast": {
+      "label": "GPT-6.2 Astra Fast",
+      "short_name": "Astra",
+      "description": "Computer powered by GPT-6.2 Astra Fast",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": "pplx_asi_gpt_6_3_astra_fast"
+    },
+    "pplx_asi_gpt_6_2_astra_ultrafast": {
+      "label": "GPT-6.2 Astra Ultrafast",
+      "short_name": "Astra",
+      "description": "Computer powered by GPT-6.2 Astra Ultrafast",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": "pplx_asi_gpt_6_3_astra_fast"
+    },
+    "pplx_asi_gpt_6_3_astra": {
+      "label": "GPT-6.3 Astra",
+      "short_name": "Astra",
+      "description": "Computer powered by GPT-6.3 Astra",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
     },
-    "pplx_asi_astra_fast": {
-      "label": "GPT-6 Astra Fast",
+    "pplx_asi_gpt_6_3_astra_fast": {
+      "label": "GPT-6.3 Astra Fast",
       "short_name": "Astra",
-      "description": "Computer powered by Astra Fast",
+      "description": "Computer powered by GPT-6.3 Astra Fast",
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_astra": {
+      "label": "GPT-6 Astra",
+      "short_name": "Astra",
+      "description": "Computer powered by GPT-6 Astra",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": "pplx_asi_gpt_6_3_astra"
+    },
+    "pplx_asi_astra_fast": {
+      "label": "GPT-6 Astra Fast",
+      "short_name": "Astra",
+      "description": "Computer powered by GPT-6 Astra Fast",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1144,11 +1417,17 @@
     "pplx_asi_astra_ultrafast": {
       "label": "GPT-6 Astra Ultrafast",
       "short_name": "Astra",
-      "description": "Computer powered by Astra Ultrafast",
+      "description": "Computer powered by GPT-6 Astra Ultrafast",
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1160,7 +1439,13 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1172,7 +1457,67 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_gpt_6_2_sol": {
+      "label": "GPT-6.2 Sol",
+      "short_name": "Sol",
+      "description": "Computer powered by GPT-6.2 Sol",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_gpt_6_2_sol_fast": {
+      "label": "GPT-6.2 Sol Fast",
+      "short_name": "Sol",
+      "description": "Computer powered by GPT-6.2 Sol Fast",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_gpt_6_2_sol_ultrafast": {
+      "label": "GPT-6.2 Sol Ultrafast",
+      "short_name": "Sol",
+      "description": "Computer powered by GPT-6.2 Sol Ultrafast",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1184,10 +1529,16 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
-      "replaced_by": null
+      "replaced_by": "pplx_asi_gpt_6_2_sol"
     },
     "pplx_asi_gpt_6_1_sol_fast": {
       "label": "GPT-6.1 Sol Fast",
@@ -1196,10 +1547,16 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
-      "replaced_by": null
+      "replaced_by": "pplx_asi_gpt_6_2_sol"
     },
     "pplx_asi_gpt_6_1_sol_ultrafast": {
       "label": "GPT-6.1 Sol Ultrafast",
@@ -1208,10 +1565,16 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
-      "replaced_by": null
+      "replaced_by": "pplx_asi_gpt_6_2_sol"
     },
     "pplx_asi_gemini_4_carbon": {
       "label": "Gemini 4 Carbon",
@@ -1220,7 +1583,62 @@
       "mode": "asi",
       "provider": "GOOGLE",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": "pplx_asi_gemini_helium"
+    },
+    "pplx_asi_gemini_neon": {
+      "label": "Gemini 4 Neon",
+      "short_name": "Neon",
+      "description": "Computer powered by Gemini 4 Neon",
+      "mode": "asi",
+      "provider": "GOOGLE",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_gemini_neon_fast": {
+      "label": "Gemini 4 Neon Fast",
+      "short_name": "Neon",
+      "description": "Computer powered by Gemini 4 Neon Fast",
+      "mode": "asi",
+      "provider": "GOOGLE",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_gemini_helium": {
+      "label": "Gemini Helium",
+      "short_name": "Helium",
+      "description": "Computer powered by Gemini Helium",
+      "mode": "asi",
+      "provider": "GOOGLE",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1232,7 +1650,11 @@
       "mode": "asi",
       "provider": "GOOGLE",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1244,7 +1666,11 @@
       "mode": "asi",
       "provider": "GOOGLE",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1256,7 +1682,13 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1268,7 +1700,13 @@
       "mode": "asi",
       "provider": "OPENAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1280,7 +1718,31 @@
       "mode": "asi",
       "provider": "ANTHROPIC",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "high"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_fable_5_fast": {
+      "label": "Claude Fable 5.2 Fast",
+      "short_name": "Fable 5.2",
+      "description": "Computer powered by Claude Fable 5.2 Fast",
+      "mode": "asi",
+      "provider": "ANTHROPIC",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "high"
       },
       "replaced_by": null
@@ -1292,10 +1754,16 @@
       "mode": "asi",
       "provider": "ANTHROPIC",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
-      "replaced_by": null
+      "replaced_by": "pplx_asi_opus_5_6"
     },
     "pplx_asi_opus_fast": {
       "label": "Claude Opus 5.5",
@@ -1304,7 +1772,31 @@
       "mode": "asi",
       "provider": "ANTHROPIC",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": "pplx_asi_opus_5_6"
+    },
+    "pplx_asi_opus_5_6": {
+      "label": "Claude Opus 5.6",
+      "short_name": "Opus 5.6",
+      "description": "Computer powered by Claude Opus 5.6",
+      "mode": "asi",
+      "provider": "ANTHROPIC",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "medium"
       },
       "replaced_by": null
@@ -1316,15 +1808,39 @@
       "mode": "asi",
       "provider": "ANTHROPIC",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "xhigh"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
         "default_reasoning_effort": "high"
+      },
+      "replaced_by": "pplx_asi_sonnet_5_6"
+    },
+    "pplx_asi_sonnet_5_6": {
+      "label": "Claude Sonnet 5.6",
+      "short_name": "Sonnet 5.6",
+      "description": "Computer powered by Claude Sonnet 5.6",
+      "mode": "asi",
+      "provider": "ANTHROPIC",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "medium"
       },
       "replaced_by": null
     },
     "pplx_asi_glm": {
-      "label": "Orchestrator",
+      "label": "Computer-1",
       "short_name": null,
-      "description": "Perplexity\u2019s default Computer orchestrator model",
+      "description": "Perplexity’s model for everyday tasks",
       "mode": "asi",
       "provider": "PERPLEXITY",
       "computer_effort": {
@@ -1364,7 +1880,12 @@
       "mode": "asi",
       "provider": "MOONSHOT_AI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high", "max"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "max"
+        ],
         "default_reasoning_effort": "high"
       },
       "replaced_by": null
@@ -1376,10 +1897,14 @@
       "mode": "asi",
       "provider": "XAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "default_reasoning_effort": "high"
       },
-      "replaced_by": null
+      "replaced_by": "pplx_asi_grok"
     },
     "pplx_asi_grok": {
       "label": "Grok 4.7",
@@ -1388,7 +1913,11 @@
       "mode": "asi",
       "provider": "XAI",
       "computer_effort": {
-        "allowed_reasoning_efforts": ["low", "medium", "high"],
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
         "default_reasoning_effort": "high"
       },
       "replaced_by": null
@@ -1399,7 +1928,12 @@
       "description": "Computer powered by DeepSeek V4 Pro",
       "mode": "asi",
       "provider": "DEEPSEEK",
-      "computer_effort": null,
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "high"
+        ],
+        "default_reasoning_effort": "high"
+      },
       "replaced_by": null
     },
     "pplx_asi": {
@@ -1456,6 +1990,15 @@
       "computer_effort": null,
       "replaced_by": null
     },
+    "pplx_asi_grok_43": {
+      "label": "Grok 4.3",
+      "short_name": null,
+      "description": "Computer powered by Grok 4.3",
+      "mode": "asi",
+      "provider": "XAI",
+      "computer_effort": null,
+      "replaced_by": null
+    },
     "pplx_asi_kimi": {
       "label": "Kimi K2.5",
       "short_name": null,
@@ -1491,6 +2034,99 @@
       "provider": "GOOGLE",
       "computer_effort": null,
       "replaced_by": null
+    },
+    "pplx_asi_gpt_6_luna": {
+      "label": "GPT-6 Luna",
+      "short_name": "Luna",
+      "description": "Computer powered by GPT-6 Luna",
+      "mode": "asi",
+      "provider": "OPENAI",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high",
+          "xhigh",
+          "max"
+        ],
+        "default_reasoning_effort": "high"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_dsv41_flash_1201b": {
+      "label": "DeepSeek V4.1 Flash 1201B",
+      "short_name": "DS Flash 1201B",
+      "description": "Computer powered by DeepSeek V4.1 Flash 1201B",
+      "mode": "asi",
+      "provider": "DEEPSEEK",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "high"
+        ],
+        "default_reasoning_effort": "low"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_dsv41_flash_experiment": {
+      "label": "DeepSeek V4.1 Flash Experiment",
+      "short_name": "DS Flash Experiment",
+      "description": "Computer powered by DeepSeek V4.1 Flash Experiment",
+      "mode": "asi",
+      "provider": "DEEPSEEK",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "high"
+        ],
+        "default_reasoning_effort": "low"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_deepseek_v4_1_flash_1214": {
+      "label": "DeepSeek V4.1 Flash 1214",
+      "short_name": "DS Flash 1214",
+      "description": "Computer powered by DeepSeek V4.1 Flash 1214",
+      "mode": "asi",
+      "provider": "DEEPSEEK",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "high"
+        ],
+        "default_reasoning_effort": "high"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_flash": {
+      "label": "Perplexity Flash",
+      "short_name": "Perplexity Flash",
+      "description": "Computer powered by Perplexity Flash",
+      "mode": "asi",
+      "provider": "PERPLEXITY",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low"
+        ],
+        "default_reasoning_effort": "low"
+      },
+      "replaced_by": null
+    },
+    "pplx_asi_ergo_1_0": {
+      "label": "Amazon Ergo 1.0",
+      "short_name": "Ergo 1.0",
+      "description": "Computer powered by Amazon Ergo 1.0",
+      "mode": "asi",
+      "provider": "AWS",
+      "computer_effort": {
+        "allowed_reasoning_efforts": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "default_reasoning_effort": "medium"
+      },
+      "replaced_by": null
     }
   },
   "config": [
@@ -1521,52 +2157,52 @@
       "is_default": false
     },
     {
-      "label": "GPT-6.1 Sol",
+      "label": "GPT-6.2 Sol",
       "description": "OpenAI's versatile model",
       "subheading": null,
       "has_new_tag": false,
       "subscription_tier": "pro",
-      "non_reasoning_model": "gpt6_1_sol",
-      "reasoning_model": "gpt6_1_sol_thinking",
+      "non_reasoning_model": "gpt6_2_sol",
+      "reasoning_model": "gpt6_2_sol_thinking",
       "fast_model": null,
       "text_only_model": false,
       "audience": null,
       "is_default": false
     },
     {
-      "label": "GPT-6 Astra",
+      "label": "GPT-6.3 Astra",
       "description": "OpenAI's most capable model",
       "subheading": null,
       "has_new_tag": false,
       "subscription_tier": "max",
-      "non_reasoning_model": "gpt6_astra",
-      "reasoning_model": "gpt6_astra_thinking",
+      "non_reasoning_model": "gpt6_3_astra",
+      "reasoning_model": "gpt6_3_astra_thinking",
       "fast_model": null,
       "text_only_model": false,
       "audience": null,
       "is_default": false
     },
     {
-      "label": "Gemini 4 Carbon",
-      "description": "Google's most powerful model",
+      "label": "Gemini 4 Neon",
+      "description": "Google's latest model",
       "subheading": null,
       "has_new_tag": false,
-      "subscription_tier": "max",
-      "non_reasoning_model": "gemini4carbon",
-      "reasoning_model": "gemini4carbonthinking",
+      "subscription_tier": "pro",
+      "non_reasoning_model": "geminineon",
+      "reasoning_model": "geminineonthinking",
       "fast_model": null,
       "text_only_model": false,
       "audience": null,
       "is_default": false
     },
     {
-      "label": "Gemini 4 Hydrogen",
-      "description": "Google's latest model",
+      "label": "Gemini Helium",
+      "description": "Gemini Helium from Google",
       "subheading": null,
       "has_new_tag": true,
       "subscription_tier": "pro",
-      "non_reasoning_model": "gemini4hydrogen",
-      "reasoning_model": "gemini4hydrogenthinking",
+      "non_reasoning_model": "geminihelium",
+      "reasoning_model": "geminiheliumthinking",
       "fast_model": null,
       "text_only_model": false,
       "audience": null,
@@ -1664,12 +2300,181 @@
       "is_default": false
     },
     {
-      "label": "Orchestrator",
-      "description": "Perplexity\u2019s default Computer orchestrator model",
+      "label": "GPT-6.3 Astra",
+      "description": "Computer powered by GPT-6.3 Astra",
+      "subheading": "OpenAI's newest model for complex tasks.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_gpt_6_3_astra",
+      "reasoning_model": null,
+      "fast_model": "pplx_asi_gpt_6_3_astra_fast",
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "GPT-6.2 Sol",
+      "description": "Computer powered by GPT-6.2 Sol",
+      "subheading": "OpenAI model for complex tasks.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_gpt_6_2_sol",
+      "reasoning_model": null,
+      "fast_model": "pplx_asi_gpt_6_2_sol_fast",
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Gemini 4 Neon",
+      "description": "Computer powered by Gemini 4 Neon",
       "subheading": null,
       "has_new_tag": false,
       "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_gemini_neon",
+      "reasoning_model": null,
+      "fast_model": "pplx_asi_gemini_neon_fast",
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Gemini Helium",
+      "description": "Computer powered by Gemini Helium",
+      "subheading": null,
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_gemini_helium",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Claude Fable 5.2",
+      "description": "Computer powered by Claude Fable 5.2",
+      "subheading": "Anthropic's most powerful model. Uses additional credits.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_fable_5",
+      "reasoning_model": null,
+      "fast_model": "pplx_asi_fable_5_fast",
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Claude Opus 5.5",
+      "description": "Computer powered by Claude Opus 5.5",
+      "subheading": "Powerful model for complex tasks.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_opus",
+      "reasoning_model": null,
+      "fast_model": "pplx_asi_opus_fast",
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Claude Opus 5.6",
+      "description": "Computer powered by Claude Opus 5.6",
+      "subheading": "Powerful model for complex tasks.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_opus_5_6",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Claude Sonnet 5.6",
+      "description": "Computer powered by Claude Sonnet 5.6",
+      "subheading": "Great for most everyday tasks.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_sonnet_5_6",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Computer-1",
+      "description": "Perplexity’s model for everyday tasks",
+      "subheading": "Great for most tasks. Uses the fewest credits. US Hosted.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
       "non_reasoning_model": "pplx_asi_glm",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "GLM 5.3",
+      "description": "Computer powered by GLM 5.3",
+      "subheading": "Great for most tasks. Uses the fewest credits. US Hosted.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_glm_5_3",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Kimi K3",
+      "description": "Computer powered by Kimi K3",
+      "subheading": "Moonshot AI's latest model. US Hosted.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_kimi_k3",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Grok 4.7",
+      "description": "Computer powered by Grok 4.7",
+      "subheading": "xAI's newest model for complex tasks.",
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_grok",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "DeepSeek V4.1 Flash 1214",
+      "description": "Computer powered by DeepSeek V4.1 Flash 1214",
+      "subheading": null,
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_deepseek_v4_1_flash_1214",
+      "reasoning_model": null,
+      "fast_model": null,
+      "text_only_model": false,
+      "audience": null,
+      "is_default": false
+    },
+    {
+      "label": "Amazon Ergo 1.0",
+      "description": "Computer powered by Amazon Ergo 1.0",
+      "subheading": null,
+      "has_new_tag": false,
+      "subscription_tier": "pro",
+      "non_reasoning_model": "pplx_asi_ergo_1_0",
       "reasoning_model": null,
       "fast_model": null,
       "text_only_model": false,
@@ -1683,26 +2488,68 @@
     "agentic_research": "pplx_agentic_research",
     "study": "pplx_study",
     "browser_agent": "comet_browser_agent",
-    "asi": "pplx_asi_glm"
+    "asi": "pplx_asi"
   },
   "computer_harness": {
     "default_mode": "light",
     "role_default_mode": null,
     "start_new_session_with_default_mode": false,
+    "use_default_for_draft": false,
     "modes": {
       "light": {
-        "orchestrator_model": "pplx_asi_glm",
-        "orchestrator_effort": "high",
+        "orchestrator_model": "pplx_asi_sonnet_5_6",
+        "orchestrator_effort": "medium",
         "label": "Light",
         "subtitle_template": "{model} for straightforward, everyday tasks.",
+        "description": "Straightforward, everyday tasks.",
+        "usage_note": null,
         "icon": "light",
         "icon_url": "https://r2cdn.perplexity.ai/mobile-app/mode/light.png",
-        "icon_dark_url": "https://r2cdn.perplexity.ai/mobile-app/mode/light_dark.png"
+        "icon_dark_url": "https://r2cdn.perplexity.ai/mobile-app/mode/light_dark.png",
+        "secondary_badge": null
+      },
+      "standard": {
+        "orchestrator_model": "pplx_asi_opus_5_6",
+        "orchestrator_effort": "medium",
+        "label": "Standard",
+        "subtitle_template": "{model} for balanced reasoning and cost.",
+        "description": "Balanced reasoning and cost.",
+        "usage_note": null,
+        "icon": "standard",
+        "icon_url": "https://r2cdn.perplexity.ai/mobile-app/mode/standard.png",
+        "icon_dark_url": "https://r2cdn.perplexity.ai/mobile-app/mode/standard_dark.png",
+        "secondary_badge": null
+      },
+      "high": {
+        "orchestrator_model": "pplx_asi_gpt_6_3_astra",
+        "orchestrator_effort": "medium",
+        "label": "High",
+        "subtitle_template": "{model} for deep thinking on complex tasks. More usage.",
+        "description": "Deep thinking on complex tasks.",
+        "usage_note": "More usage",
+        "icon": "high",
+        "icon_url": "https://r2cdn.perplexity.ai/mobile-app/mode/high.png",
+        "icon_dark_url": "https://r2cdn.perplexity.ai/mobile-app/mode/high_dark.png",
+        "secondary_badge": null
+      },
+      "ultra": {
+        "orchestrator_model": "pplx_asi_fable_5",
+        "orchestrator_effort": "high",
+        "label": "Ultra",
+        "subtitle_template": "{model} for max effort and thoroughness. High usage.",
+        "description": "Max effort and thoroughness.",
+        "usage_note": "High usage",
+        "icon": "ultra",
+        "icon_url": "https://r2cdn.perplexity.ai/mobile-app/mode/ultra.png",
+        "icon_dark_url": "https://r2cdn.perplexity.ai/mobile-app/mode/ultra_dark.png",
+        "secondary_badge": null
       }
-    }
+    },
+    "restricted_modes": null
   },
   "agentic_research_compare_models": [
-    "gpt6_1_sol_thinking",
-    "claude55opusthinking"
+    "gpt6_2_sol_thinking",
+    "claude55opusthinking",
+    "geminineonthinking"
   ]
 }

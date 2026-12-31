@@ -31,29 +31,29 @@ class Models:
     SONAR = Model(identifier="experimental", mode="concise")
     """Sonar 2 — Perplexity's latest in-house model (backend id: experimental)."""
 
-    GPT_61_SOL = Model(identifier="gpt6_1_sol")
-    """GPT-6.1 Sol - OpenAI's versatile model."""
+    GPT_62_SOL = Model(identifier="gpt6_2_sol")
+    """GPT-6.2 Sol - OpenAI's versatile model."""
 
-    GPT_61_SOL_THINKING = Model(identifier="gpt6_1_sol_thinking")
-    """GPT-6.1 Sol Thinking - OpenAI's versatile model with thinking."""
+    GPT_62_SOL_THINKING = Model(identifier="gpt6_2_sol_thinking")
+    """GPT-6.2 Sol Thinking - OpenAI's versatile model with thinking."""
 
-    GPT_6_ASTRA = Model(identifier="gpt6_astra")
-    """GPT-6 Astra - OpenAI's most capable model (Max only)."""
+    GPT_63_ASTRA = Model(identifier="gpt6_3_astra")
+    """GPT-6.3 Astra - OpenAI's most capable model (Max only)."""
 
-    GPT_6_ASTRA_THINKING = Model(identifier="gpt6_astra_thinking")
-    """GPT-6 Astra Thinking - OpenAI's most capable model with thinking (Max only)."""
+    GPT_63_ASTRA_THINKING = Model(identifier="gpt6_3_astra_thinking")
+    """GPT-6.3 Astra Thinking - OpenAI's most capable model with thinking (Max only)."""
 
-    GEMINI_4_CARBON = Model(identifier="gemini4carbon")
-    """Gemini 4 Carbon - Google's most powerful model (Max only)."""
+    GEMINI_4_NEON = Model(identifier="geminineon")
+    """Gemini 4 Neon - Google's latest model."""
 
-    GEMINI_4_CARBON_THINKING = Model(identifier="gemini4carbonthinking")
-    """Gemini 4 Carbon Thinking - Google's most powerful model with thinking (Max only)."""
+    GEMINI_4_NEON_THINKING = Model(identifier="geminineonthinking")
+    """Gemini 4 Neon Thinking - Google's latest model with thinking."""
 
-    GEMINI_4_HYDROGEN = Model(identifier="gemini4hydrogen")
-    """Gemini 4 Hydrogen - Google's latest model."""
+    GEMINI_HELIUM = Model(identifier="geminihelium")
+    """Gemini Helium from Google."""
 
-    GEMINI_4_HYDROGEN_THINKING = Model(identifier="gemini4hydrogenthinking")
-    """Gemini 4 Hydrogen Thinking - Google's latest model with thinking."""
+    GEMINI_HELIUM_THINKING = Model(identifier="geminiheliumthinking")
+    """Gemini Helium with thinking from Google."""
 
     CLAUDE_55_SONNET = Model(identifier="claude55sonnet")
     """Claude Sonnet 5.5 - Anthropic's fast model."""

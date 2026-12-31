@@ -45,10 +45,10 @@ QUERYING
   pwm ask "query" --file REPORT.pdf   Attach a file (PDF or image, repeatable)
 
   Model selection examples (-m):
-    pwm ask "Compare React and Vue" -m gpt61_sol
+    pwm ask "Compare React and Vue" -m gpt62_sol
     pwm ask "Explain attention mechanism" -m claude_sonnet
     pwm ask "Prove sqrt(2) is irrational" -m claude_sonnet --thinking
-    pwm ask "Summarize this paper" -m gemini4_hydrogen
+    pwm ask "Summarize this paper" -m gemini4_neon
 
   Source focus examples (-s):
     pwm ask "review this code" -s none                     # Model only, no web search
@@ -59,7 +59,7 @@ QUERYING
     pwm ask "private company funding" -s pitchbook_mcp_cashmere  # Account connector
 
   Combined:
-    pwm ask "protein folding advances" -m gemini4_hydrogen -s academic --json
+    pwm ask "protein folding advances" -m gemini4_neon -s academic --json
 
 MODEL COUNCIL
   pwm council "query"                         Query default 3 models in parallel
@@ -71,15 +71,15 @@ MODEL COUNCIL
   pwm council "query" --json                  Output as JSON
 
   Each model in the council costs 1 Pro Search, plus 1 for synthesis. Default = 4 Pro Searches.
-  Available models: sonar, gpt61_sol, gpt6_astra, gemini4_carbon, gemini4_hydrogen, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3
-  Thinking toggle: -t / --thinking (gpt61_sol, gpt6_astra, gemini4_carbon, gemini4_hydrogen, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47 support toggle;
-    glm53 and kimi_k3 are always thinking)
+  Available models: sonar, gpt62_sol, gpt63_astra, gemini4_neon, gemini_helium, gemini_pro, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3
+  Thinking toggle: -t / --thinking (gpt62_sol, gpt63_astra, gemini4_neon, gemini_helium, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47 support toggle;
+    gemini_pro, glm53 and kimi_k3 are always thinking)
 
   Chairman: --chairman MODEL (default: sonar / Sonar 2). Non-sonar costs 1 extra Pro Search.
 
   Examples:
     pwm council "Best practices for microservices?"
-    pwm council "Compare Rust vs Go" -m gpt61_sol,claude_sonnet
+    pwm council "Compare Rust vs Go" -m gpt62_sol,claude_sonnet
     pwm council "Quantum computing" -s academic --thinking
     pwm council "React vs Vue" --chairman claude_sonnet
     pwm council "React vs Vue" --no-synthesis --json
@@ -118,13 +118,13 @@ USAGE & LIMITS
   pwm usage --refresh                 Force-refresh from Perplexity servers
 
 MODELS
-  pwm models                          List the live model catalog (free, no query quota)
-  pwm models --refresh                Force a fresh fetch from Perplexity servers
+  pwm models                          List search models and tiers, even when signed out
+  pwm models --refresh                Refresh the picker after signing in (no query quota)
   pwm models --json                   Output as JSON
 
 HACK (INTEGRATION)
   pwm hack claude                     Launch Claude Code using Perplexity models
-  pwm hack claude -m gpt61_sol              Launch Claude Code with a specific model
+  pwm hack claude -m gpt62_sol              Launch Claude Code with a specific model
   pwm hack claude --help              List all available models for Claude Code
 
 OTHER
@@ -138,13 +138,14 @@ MODELS
 
 Name             Identifier              Thinking   Notes
 -----------      ----------------------  ---------  ---------------------------
-auto             pplx_pro                No         Auto-selects best model
+auto             turbo                   No         Quota-aware routing in the CLI, concise search in pplx_query
 sonar            experimental            No         Sonar 2 (concise search mode for grounded responses)
 deep_research    pplx_alpha              No         In-depth reports (monthly quota)
-gpt61_sol        gpt6_1_sol              Yes        OpenAI GPT-6.1 Sol (versatile)
-gpt6_astra       gpt6_astra              Yes        OpenAI GPT-6 Astra (most capable, Max tier)
-gemini4_carbon   gemini4carbon           Yes        Google Gemini 4 Carbon (most powerful, Max tier)
-gemini4_hydrogen gemini4hydrogen         Yes        Google Gemini 4 Hydrogen (latest)
+gpt62_sol        gpt6_2_sol              Yes        OpenAI GPT-6.2 Sol
+gpt63_astra      gpt6_3_astra            Yes        OpenAI GPT-6.3 Astra (Max tier)
+gemini4_neon     geminineon              Yes        Google Gemini 4 Neon
+gemini_helium    geminihelium            Yes        Google Gemini Helium
+gemini_pro       geminineonthinking      Always     Alias for Gemini 4 Neon with thinking
 claude_sonnet    claude55sonnet          Yes        Anthropic Claude Sonnet 5.5
 claude_opus      claude55opus            Yes        Anthropic Claude Opus 5.5 (Max tier)
 claude_opus55    claude55opus            Yes        Anthropic Claude Opus 5.5 (Max tier)
@@ -156,8 +157,8 @@ kimi_k3          kimik3thinking          Always     Moonshot Kimi K3 (thinking o
 "Thinking" = extended reasoning mode. Models marked "Always" have thinking
 permanently enabled with no non-thinking variant.
 
-Use with CLI: pwm ask "query" -m gpt61_sol -t
-Use with MCP: pplx_query(query="...", model="gpt61_sol", thinking=True)
+Use with CLI: pwm ask "query" -m gpt62_sol -t
+Use with MCP: pplx_query(query="...", model="gpt62_sol", thinking=True)
 
 ================================================================================
 SOURCE FOCUS OPTIONS
@@ -192,7 +193,7 @@ CLI examples:
 MCP examples:
   pplx_ask(query="review this code", source_focus="none")
   pplx_ask(query="transformer architecture", source_focus="academic")
-  pplx_query(query="Tesla financials", model="gpt61_sol", source_focus="finance")
+  pplx_query(query="Tesla financials", model="gpt62_sol", source_focus="finance")
   pplx_connectors(refresh=False)
   pplx_smart_query(query="private company funding", source_focus="pitchbook_mcp_cashmere")
 
@@ -220,13 +221,13 @@ QUERY TOOLS (each call costs 1 Pro Search query unless noted):
       Auto-selects best model. 1 PRO SEARCH per call.
       Omitted source_focus follows the saved default (pwm config), then web.
 
-  pplx_council(query, source_focus="web", models="gpt61_sol,claude_sonnet,gemini4_hydrogen",
+  pplx_council(query, source_focus="web", models="gpt62_sol,claude_sonnet,gemini4_neon",
                synthesize=True, thinking=False, chairman="sonar")
       Model Council — N PRO SEARCHES (1 per model selected).
       BEFORE CALLING: You MUST ask the user which models and how many.
-      Available: sonar, gpt61_sol, gpt6_astra, gemini4_carbon, gemini4_hydrogen, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3.
-      Max-only: gpt6_astra, gemini4_carbon, claude_opus, claude_opus55, claude_fable52. Exclude these when Subscription is Pro.
-      Default: 3 Pro-compatible models (GPT-6.1 Sol, Claude Sonnet 5.5, Gemini 4 Hydrogen) + synthesis = 4 Pro Searches.
+      Available: sonar, gpt62_sol, gpt63_astra, gemini4_neon, gemini_helium, gemini_pro, claude_sonnet, claude_opus, claude_opus55, claude_fable52, grok47, nemotron, glm53, kimi_k3.
+      Max-only: gpt63_astra, claude_opus, claude_opus55, claude_fable52. Exclude these when Subscription is Pro.
+      Default: 3 Pro-compatible models (GPT-6.2 Sol, Claude Sonnet 5.5, Gemini 4 Neon) + synthesis = 4 Pro Searches.
       Synthesis uses Sonar 2 by default. Set chairman to override.
       Non-sonar chairman costs 1 extra Pro Search.
       Set synthesize=False to skip synthesis entirely.
@@ -237,14 +238,14 @@ QUERY TOOLS (each call costs 1 Pro Search query unless noted):
       ONLY use when user explicitly requests deep research.
 
   pplx_sonar(query, source_focus="web")          Perplexity Sonar 2 (plan limits apply)
-  pplx_gpt61_sol(query, source_focus="web")           GPT-6.1 Sol — 1 Pro
-  pplx_gpt61_sol_thinking(query, source_focus="web")  GPT-6.1 Sol + thinking — 1 Pro
-  pplx_gpt6_astra(query, source_focus="web")          GPT-6 Astra — 1 Pro (Max tier)
-  pplx_gpt6_astra_thinking(query, source_focus="web") GPT-6 Astra + thinking — 1 Pro (Max tier)
-  pplx_gemini4_carbon(query, source_focus="web")      Gemini 4 Carbon — 1 Pro (Max tier)
-  pplx_gemini4_carbon_thinking(query, source_focus)   Gemini 4 Carbon + thinking — 1 Pro (Max tier)
-  pplx_gemini4_hydrogen(query, source_focus="web")    Gemini 4 Hydrogen — 1 Pro
-  pplx_gemini4_hydrogen_thinking(query, source_focus) Gemini 4 Hydrogen + thinking — 1 Pro
+  pplx_gpt62_sol(query, source_focus="web")           GPT-6.2 Sol (1 Pro)
+  pplx_gpt62_sol_thinking(query, source_focus="web")  GPT-6.2 Sol with thinking (1 Pro)
+  pplx_gpt63_astra(query, source_focus="web")         GPT-6.3 Astra (1 Pro, Max tier)
+  pplx_gpt63_astra_thinking(query, source_focus="web") GPT-6.3 Astra with thinking (1 Pro, Max tier)
+  pplx_gemini4_neon(query, source_focus="web")        Gemini 4 Neon (1 Pro)
+  pplx_gemini4_neon_thinking(query, source_focus="web") Gemini 4 Neon with thinking (1 Pro)
+  pplx_gemini_helium(query, source_focus="web")       Gemini Helium (1 Pro)
+  pplx_gemini_helium_thinking(query, source_focus="web") Gemini Helium with thinking (1 Pro)
   pplx_claude_sonnet(query, source_focus="web")   Claude Sonnet 5.5 — 1 Pro
   pplx_claude_sonnet_think(query, source_focus)   Claude Sonnet 5.5 + thinking — 1 Pro
   pplx_claude_opus(query, source_focus="web")     Claude Opus 5.5 — 1 Pro (Max tier)
@@ -322,7 +323,7 @@ Endpoints:
 Claude Code setup:
   export ANTHROPIC_BASE_URL=http://localhost:8080
   export ANTHROPIC_API_KEY=perplexity
-  claude --model gpt-5.6-terra
+  claude --model gpt-6.2-sol
 
 MCP SERVER (pwm-mcp)
   Start: pwm-mcp
@@ -355,7 +356,7 @@ MANDATORY PROTOCOL:
      'detailed' for complex analysis, 'research' only when user requests it.
   4. NEVER USE DEEP RESEARCH AUTONOMOUSLY — always ask the user first.
   5. SUBSCRIPTION-AWARE MODELS: Read the Subscription line from pplx_usage().
-     If it is Pro, exclude Max-only models: gpt6_astra, gemini4_carbon, claude_opus,
+     If it is Pro, exclude Max-only models: gpt63_astra, claude_opus,
      claude_opus55, and claude_fable52.
   6. COUNCIL: Before calling pplx_council, ASK the user which models and how
      many. Each model = 1 Pro Search. List available models for them to choose.
@@ -408,13 +409,13 @@ Model-only query (no web search):
   pwm ask "Write a retry decorator" -m claude_sonnet -s none
 
 Specific model:
-  pwm ask "Compare React and Vue" -m gpt61_sol
+  pwm ask "Compare React and Vue" -m gpt62_sol
 
 Model with thinking:
   pwm ask "Prove sqrt(2) is irrational" -m claude_sonnet -t
 
 Academic research:
-  pwm ask "transformer improvements 2025" -m gemini4_hydrogen -s academic
+  pwm ask "transformer improvements 2025" -m gemini4_neon -s academic
 
 Financial analysis:
   pwm ask "Apple revenue Q4 2025" -s finance
@@ -423,7 +424,7 @@ Model council (3 models, synthesized):
   pwm council "What are the best practices for microservices?"
 
 Model council (custom 2 models):
-  pwm council "Compare Rust vs Go" -m gpt61_sol,claude_sonnet
+  pwm council "Compare Rust vs Go" -m gpt62_sol,claude_sonnet
 
 Model council with thinking:
   pwm council "Prove the Pythagorean theorem" --thinking

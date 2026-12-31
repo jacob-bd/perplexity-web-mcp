@@ -21,7 +21,7 @@ Claude Code Integration:
 
   Then run Claude Code with any supported model:
     claude --model claude-sonnet-5-5      # Use Claude Sonnet 5.5 via Perplexity
-    claude --model gpt-6.1-sol            # Use GPT-6.1 Sol via Perplexity
+    claude --model gpt-6.2-sol            # Use GPT-6.2 Sol via Perplexity
     claude --model perplexity-auto        # Use Perplexity's auto model selection
     claude --model claude-3-5-sonnet      # Legacy name, maps to Claude Sonnet 5.5
 """
@@ -131,7 +131,7 @@ class ServerConfig:
 
 # Map model names to Perplexity models
 # Supports Anthropic, OpenAI, and standard Claude Code model naming conventions
-# Updated Nov 2026 to match Perplexity UI offerings
+# Updated Dec 2026 to match Perplexity UI offerings
 MODEL_MAP: dict[str, tuple[Model, Model | None]] = {
     # ==========================================================================
     # Perplexity Native Models
@@ -195,23 +195,27 @@ MODEL_MAP: dict[str, tuple[Model, Model | None]] = {
     # ==========================================================================
     # OpenAI GPT and xAI Grok Models (via Perplexity) - support thinking toggle
     # ==========================================================================
-    "gpt-6.1-sol": (Models.GPT_61_SOL, Models.GPT_61_SOL_THINKING),
-    "gpt-6-1-sol": (Models.GPT_61_SOL, Models.GPT_61_SOL_THINKING),
-    "gpt61_sol": (Models.GPT_61_SOL, Models.GPT_61_SOL_THINKING),
-    "gpt6_1_sol": (Models.GPT_61_SOL, Models.GPT_61_SOL_THINKING),
-    "gpt-6-astra": (Models.GPT_6_ASTRA, Models.GPT_6_ASTRA_THINKING),
-    "gpt6_astra": (Models.GPT_6_ASTRA, Models.GPT_6_ASTRA_THINKING),
+    "gpt-6.2-sol": (Models.GPT_62_SOL, Models.GPT_62_SOL_THINKING),
+    "gpt-6-2-sol": (Models.GPT_62_SOL, Models.GPT_62_SOL_THINKING),
+    "gpt62_sol": (Models.GPT_62_SOL, Models.GPT_62_SOL_THINKING),
+    "gpt6_2_sol": (Models.GPT_62_SOL, Models.GPT_62_SOL_THINKING),
+    "gpt-6.3-astra": (Models.GPT_63_ASTRA, Models.GPT_63_ASTRA_THINKING),
+    "gpt-6-3-astra": (Models.GPT_63_ASTRA, Models.GPT_63_ASTRA_THINKING),
+    "gpt63_astra": (Models.GPT_63_ASTRA, Models.GPT_63_ASTRA_THINKING),
+    "gpt6_3_astra": (Models.GPT_63_ASTRA, Models.GPT_63_ASTRA_THINKING),
     "grok-4.7": (Models.GROK_47, Models.GROK_47_THINKING),
     "grok-4-7": (Models.GROK_47, Models.GROK_47_THINKING),
     "grok47": (Models.GROK_47, Models.GROK_47_THINKING),
     # ==========================================================================
     # Google Gemini Models (via Perplexity)
-    # Gemini 4 Carbon and Gemini 4 Hydrogen support thinking toggles.
+    # Gemini 4 Neon and Gemini Helium support thinking toggles.
     # ==========================================================================
-    "gemini-4-carbon": (Models.GEMINI_4_CARBON, Models.GEMINI_4_CARBON_THINKING),
-    "gemini4carbon": (Models.GEMINI_4_CARBON, Models.GEMINI_4_CARBON_THINKING),
-    "gemini-4-hydrogen": (Models.GEMINI_4_HYDROGEN, Models.GEMINI_4_HYDROGEN_THINKING),
-    "gemini4hydrogen": (Models.GEMINI_4_HYDROGEN, Models.GEMINI_4_HYDROGEN_THINKING),
+    "gemini-4-neon": (Models.GEMINI_4_NEON, Models.GEMINI_4_NEON_THINKING),
+    "gemini4_neon": (Models.GEMINI_4_NEON, Models.GEMINI_4_NEON_THINKING),
+    "geminineon": (Models.GEMINI_4_NEON, Models.GEMINI_4_NEON_THINKING),
+    "gemini-helium": (Models.GEMINI_HELIUM, Models.GEMINI_HELIUM_THINKING),
+    "gemini_helium": (Models.GEMINI_HELIUM, Models.GEMINI_HELIUM_THINKING),
+    "geminihelium": (Models.GEMINI_HELIUM, Models.GEMINI_HELIUM_THINKING),
     # ==========================================================================
     # NVIDIA Nemotron 3.5 Super VL (via Perplexity)
     # Single text-only model; no separate thinking variant.
@@ -234,26 +238,26 @@ MODEL_MAP: dict[str, tuple[Model, Model | None]] = {
 }
 
 # Models we expose via /v1/models
-# Ordered to match Perplexity UI search models (Nov 2026)
+# Ordered to match Perplexity UI search models (Dec 2026)
 AVAILABLE_MODELS = [
     # Perplexity Native
     {"id": "perplexity-auto", "description": "Best - Automatically selects optimal model"},
     {"id": "perplexity-sonar", "description": "Sonar 2 - Perplexity's latest in-house model"},
     {"id": "perplexity-research", "description": "Deep Research - In-depth reports with sources"},
     # OpenAI
-    {"id": "gpt-6.1-sol", "description": "GPT-6.1 Sol - OpenAI's versatile model, thinking toggle available"},
-    {"id": "gpt-6-astra", "description": "GPT-6 Astra - OpenAI's most capable model, Max tier required"},
+    {"id": "gpt-6.2-sol", "description": "GPT-6.2 Sol - OpenAI's versatile model, thinking toggle available"},
+    {"id": "gpt-6.3-astra", "description": "GPT-6.3 Astra - OpenAI's most capable model, Max tier required"},
     # Google Gemini
-    {"id": "gemini-4-carbon", "description": "Gemini 4 Carbon - Google's most powerful model, Max tier required"},
-    {"id": "gemini-4-hydrogen", "description": "Gemini 4 Hydrogen - Google's latest model, thinking toggle available"},
+    {"id": "gemini-4-neon", "description": "Gemini 4 Neon - Google's latest model, thinking toggle available"},
+    {"id": "gemini-helium", "description": "Gemini Helium - Google, thinking toggle available"},
     # Anthropic Claude
     {"id": "claude-sonnet-5-5", "description": "Claude Sonnet 5.5 - Fast, thinking toggle available"},
     {"id": "claude-opus-5-5", "description": "Claude Opus 5.5 - Anthropic's latest model, Max tier required"},
     {"id": "claude-fable-5-2", "description": "Claude Fable 5.2 - Anthropic's most capable model, Max tier required"},
-    # Z.ai
-    {"id": "glm-5.3", "description": "GLM 5.3 - Z.ai newest model, thinking always on"},
     # Moonshot
     {"id": "kimi-k3", "description": "Kimi K3 - Moonshot's newest model, thinking always on"},
+    # Z.ai
+    {"id": "glm-5.3", "description": "GLM 5.3 - Z.ai newest model, thinking always on"},
     # xAI
     {"id": "grok-4.7", "description": "Grok 4.7 - xAI's newest model, thinking toggle available"},
     # NVIDIA
@@ -273,7 +277,7 @@ def get_model(name: str, thinking: bool = False) -> Model:
         if thinking and thinking_model:
             return thinking_model
         return base
-    # Live catalog identifiers (e.g. gpt6_1_sol) resolve straight through.
+    # Live catalog identifiers (e.g. gpt6_2_sol) resolve straight through.
     live_model = cached_live_model(key, thinking=thinking)
     if live_model is not None:
         return live_model

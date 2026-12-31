@@ -167,7 +167,7 @@ class HTTPClient:
 
     def __init__(
         self,
-        session_token: str,
+        session_token: str | None,
         timeout: int = DEFAULT_TIMEOUT,
         impersonate: str = "chrome",
         max_retries: int = 3,
@@ -215,7 +215,8 @@ class HTTPClient:
             session_kwargs["verify"] = verify_bundle
 
         session = Session(**session_kwargs)
-        _set_session_cookie(session, self._session_token)
+        if self._session_token:
+            _set_session_cookie(session, self._session_token)
         return session
 
     def _rotate_session(self) -> None:

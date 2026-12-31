@@ -127,8 +127,8 @@ Prefer `pplx_smart_query` unless you need a specific model.
 ```
 pplx_query(
     query: str,                    # Required. The question to ask.
-    model: str = "auto",           # auto, sonar, deep_research, gpt61_sol, gpt6_astra, gemini4_carbon,
-                                   # gemini4_hydrogen, claude_sonnet, claude_opus, claude_opus55, claude_fable52,
+    model: str = "auto",           # auto, sonar, deep_research, gpt62_sol, gpt63_astra, gemini4_neon,
+                                   # gemini_helium, claude_sonnet, claude_opus, claude_opus55, claude_fable52,
                                    # grok47, nemotron, glm53, kimi_k3 (any live identifier from `pwm models` also works)
     thinking: bool = False,        # Enable extended thinking (where supported)
     source_focus: str = "web",     # none, web, academic, social, finance, all, or connector ID from pplx_connectors()
@@ -176,28 +176,28 @@ pplx_<model>(
 ) -> str
 ```
 
-| Tool                             | Model                       | Thinking     | Cost  |
-| -------------------------------- | --------------------------- | ------------ | ----- |
-| `pplx_sonar`                     | Perplexity Sonar 2          | No           | 1 Pro |
-| `pplx_gpt61_sol`                 | GPT-6.1 Sol                 | No           | 1 Pro |
-| `pplx_gpt61_sol_thinking`        | GPT-6.1 Sol                 | Yes          | 1 Pro |
-| `pplx_gpt6_astra`                | GPT-6 Astra (Max tier)      | No           | 1 Pro |
-| `pplx_gpt6_astra_thinking`       | GPT-6 Astra (Max tier)      | Yes          | 1 Pro |
-| `pplx_gemini4_carbon`            | Gemini 4 Carbon (Max tier)  | No           | 1 Pro |
-| `pplx_gemini4_carbon_thinking`   | Gemini 4 Carbon (Max tier)  | Yes          | 1 Pro |
-| `pplx_gemini4_hydrogen`          | Gemini 4 Hydrogen           | No           | 1 Pro |
-| `pplx_gemini4_hydrogen_thinking` | Gemini 4 Hydrogen           | Yes          | 1 Pro |
-| `pplx_claude_sonnet`             | Claude Sonnet 5.5           | No           | 1 Pro |
-| `pplx_claude_sonnet_think`       | Claude Sonnet 5.5           | Yes          | 1 Pro |
-| `pplx_claude_opus`               | Claude Opus 5.5 (Max tier)  | No           | 1 Pro |
-| `pplx_claude_opus_think`         | Claude Opus 5.5 (Max tier)  | Yes          | 1 Pro |
-| `pplx_claude_fable52`            | Claude Fable 5.2 (Max tier) | No           | 1 Pro |
-| `pplx_claude_fable52_think`      | Claude Fable 5.2 (Max tier) | Yes          | 1 Pro |
-| `pplx_grok47`                    | Grok 4.7                    | No           | 1 Pro |
-| `pplx_grok47_thinking`           | Grok 4.7                    | Yes          | 1 Pro |
-| `pplx_nemotron`         | Nemotron 3.5 Super VL       | No           | 1 Pro |
-| `pplx_glm53`                     | GLM 5.3                     | Yes (always) | 1 Pro |
-| `pplx_kimi_k3`                   | Kimi K3                     | Yes (always) | 1 Pro |
+| Tool                          | Model                       | Thinking     | Cost  |
+| ----------------------------- | --------------------------- | ------------ | ----- |
+| `pplx_sonar`                  | Perplexity Sonar 2          | No           | 1 Pro |
+| `pplx_gpt62_sol`              | GPT-6.2 Sol                 | No           | 1 Pro |
+| `pplx_gpt62_sol_thinking`     | GPT-6.2 Sol                 | Yes          | 1 Pro |
+| `pplx_gpt63_astra`            | GPT-6.3 Astra (Max tier)    | No           | 1 Pro |
+| `pplx_gpt63_astra_thinking`   | GPT-6.3 Astra (Max tier)    | Yes          | 1 Pro |
+| `pplx_gemini4_neon`           | Gemini 4 Neon               | No           | 1 Pro |
+| `pplx_gemini4_neon_thinking`  | Gemini 4 Neon               | Yes          | 1 Pro |
+| `pplx_gemini_helium`          | Gemini Helium (New)         | No           | 1 Pro |
+| `pplx_gemini_helium_thinking` | Gemini Helium (New)         | Yes          | 1 Pro |
+| `pplx_claude_sonnet`          | Claude Sonnet 5.5           | No           | 1 Pro |
+| `pplx_claude_sonnet_think`    | Claude Sonnet 5.5           | Yes          | 1 Pro |
+| `pplx_claude_opus`            | Claude Opus 5.5 (Max tier)  | No           | 1 Pro |
+| `pplx_claude_opus_think`      | Claude Opus 5.5 (Max tier)  | Yes          | 1 Pro |
+| `pplx_claude_fable52`         | Claude Fable 5.2 (Max tier) | No           | 1 Pro |
+| `pplx_claude_fable52_think`   | Claude Fable 5.2 (Max tier) | Yes          | 1 Pro |
+| `pplx_grok47`                 | Grok 4.7                    | No           | 1 Pro |
+| `pplx_grok47_thinking`        | Grok 4.7                    | Yes          | 1 Pro |
+| `pplx_nemotron`               | Nemotron 3.5 Super VL       | No           | 1 Pro |
+| `pplx_glm53`                  | GLM 5.3                     | Yes (always) | 1 Pro |
+| `pplx_kimi_k3`                | Kimi K3                     | Yes (always) | 1 Pro |
 
 ## Usage Tool
 

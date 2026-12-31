@@ -4,7 +4,7 @@ All notable changes to **perplexity-web-mcp-cli** are documented in this file.
 
 ---
 
-## [Unreleased]
+## [0.18.0] - 2026-12-31
 
 ### Changed
 
